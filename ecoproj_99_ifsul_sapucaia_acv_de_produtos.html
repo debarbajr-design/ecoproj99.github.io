@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoProj 99 — IFSul Campus Sapucaia do Sul | Fundamentos de Projetos</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            ifgreen: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              500: '#22c55e',
+              600: '#1e7e34',
+              700: '#166534',
+              800: '#14532d',
+              900: '#052e16',
+            },
+            ifred: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              600: '#c82333',
+              700: '#991b1b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Print styling for academic report delivery */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-break-inside {
+        break-inside: avoid;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+        box-shadow: none !important;
+      }
+      .border {
+        border-color: #cbd5e1 !important;
+      }
+      #tab-manual, #tab-calc, #tab-results {
+        display: block !important;
+      }
+      #tab-manual {
+        display: none !important;
+      }
+      #tab-calc {
+        display: block !important;
+        margin-bottom: 24px;
+      }
+      #tab-results {
+        display: block !important;
+      }
+      .calc-form-panel {
+        display: none !important;
+      }
+      header {
+        background: #14532d !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER INSTITUCIONAL -->
+  <header class="bg-gradient-to-r from-ifgreen-900 via-ifgreen-800 to-ifgreen-700 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Brand & Institutional Identity -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <!-- IF Stylized Grid + Leaf SVG Emblem -->
+          <div class="bg-white/15 backdrop-blur-sm border border-white/25 p-2.5 rounded-xl shrink-0 flex items-center justify-center shadow-inner">
+            <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- IF Red Circle -->
+              <circle cx="9" cy="8" r="4" fill="#ef4444" />
+              <!-- IF Green Squares -->
+              <rect x="16" y="4" width="7" height="7" rx="1.5" fill="#4ade80" />
+              <rect x="26" y="4" width="7" height="7" rx="1.5" fill="#4ade80" />
+              <rect x="5" y="14" width="7" height="7" rx="1.5" fill="#4ade80" />
+              <rect x="16" y="14" width="7" height="7" rx="1.5" fill="#4ade80" />
+              <rect x="5" y="24" width="7" height="7" rx="1.5" fill="#4ade80" />
+              <rect x="16" y="24" width="7" height="7" rx="1.5" fill="#4ade80" />
+              <rect x="26" y="24" width="7" height="7" rx="1.5" fill="#4ade80" />
+              <!-- Cycle Arrow -->
+              <path d="M29.5 13.5C32.5 15.5 33.5 19.5 31 22" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">EcoProj 99</h1>
+              <span class="text-xs font-semibold uppercase tracking-wider bg-white/15 text-emerald-100 px-2.5 py-0.5 rounded-full border border-white/20">
+                ACV Brasil • Eco-indicator 99
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-emerald-100/95 font-medium mt-0.5">
+              IFSul — Campus Sapucaia do Sul <span class="mx-1.5 opacity-60">|</span> Disciplina: Fundamentos de Projetos
+            </p>
+          </div>
+        </div>
+
+        <!-- Mode Toggle (Educativo vs Direto) + Quick Actions -->
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 no-print">
+          <!-- Mode Toggle -->
+          <div class="bg-ifgreen-900/80 border border-white/20 rounded-xl p-1 flex items-center gap-1" role="group" aria-label="Modo de operação">
+            <button id="btn-mode-edu" type="button" onclick="setAppMode('edu')"
+              class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-ifgreen-900 shadow-sm">
+              <span>🎓</span>
+              <span>Modo Educativo</span>
+            </button>
+            <button id="btn-mode-direct" type="button" onclick="setAppMode('direct')"
+              class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-emerald-100 hover:text-white">
+              <span>⚡</span>
+              <span>Modo Direto</span>
+            </button>
+          </div>
+
+          <button type="button" onclick="openHelpModal('sobre')"
+            class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition"
+            title="Sobre a ferramenta e metodologia">
+            <span>ℹ️</span>
+            <span class="hidden sm:inline">Ajuda</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-ifgreen-900/60 border-t border-white/10 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto gap-1 sm:gap-2 py-1.5">
+        <button id="nav-manual" type="button" onclick="switchTab('manual')"
+          class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 text-emerald-100 hover:bg-white/10">
+          <span>📘</span>
+          <span>1. Manual & Passo a Passo</span>
+        </button>
+        <button id="nav-calc" type="button" onclick="switchTab('calc')"
+          class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white text-ifgreen-900 shadow-sm">
+          <span>🧮</span>
+          <span>2. Calculadora ACV (Inventário)</span>
+          <span id="badge-items-count" class="ml-1 bg-ifgreen-100 text-ifgreen-800 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button id="nav-results" type="button" onclick="switchTab('results')"
+          class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 text-emerald-100 hover:bg-white/10">
+          <span>📊</span>
+          <span>3. Resultados, Gráficos & Ecodesign</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- LIVE SUMMARY RIBBON (Always visible in Calc & Results) -->
+  <div id="live-ribbon" class="bg-white border-b border-slate-200 shadow-sm sticky top-[106px] sm:top-[114px] z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 block">Impacto Total (Eco-indicator 99)</span>
+          <span id="ribbon-mpt" class="text-base sm:text-lg font-extrabold text-ifgreen-800">0,0 mPt</span>
+        </div>
+        <div class="h-7 w-px bg-slate-200 hidden sm:block"></div>
+        <div>
+          <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 block">Pegada de Carbono (Complementar)</span>
+          <span id="ribbon-co2" class="text-base sm:text-lg font-bold text-slate-700">0,00 kg CO₂e</span>
+        </div>
+        <div class="h-7 w-px bg-slate-200 hidden md:block"></div>
+        <div class="hidden md:block">
+          <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 block">Crédito Fim de Vida (PNRS)</span>
+          <span id="ribbon-eol" class="text-sm font-bold text-emerald-600">0,0 mPt</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 no-print">
+        <button type="button" onclick="loadCoffeeMakerExample()"
+          class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition flex items-center gap-1.5"
+          title="Preencher com um exemplo completo resolvido">
+          <span>☕</span>
+          <span>Carregar Exemplo Resolvido</span>
+        </button>
+        <button type="button" onclick="confirmClearAll()"
+          class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-ifred-50 text-slate-600 hover:text-ifred-600 border border-slate-200 text-xs font-semibold transition">
+          Limpar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: MANUAL & PASSO A PASSO                                       -->
+    <!-- =================================================================== -->
+    <section id="tab-manual" class="hidden space-y-6">
+      <!-- Intro Banner -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ifgreen-700 bg-ifgreen-50 px-3 py-1 rounded-full mb-2">
+              Guia Didático • Engenharia de Produto
+            </span>
+            <h2 class="text-2xl font-extrabold text-slate-900">Manual Passo a Passo: Avaliação de Ciclo de Vida (Eco-indicator 99 Brasil)</h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+              Este guia orienta você na realização da sua primeira Avaliação de Ciclo de Vida (ACV) simplificada de produto na disciplina de <strong>Fundamentos de Projetos (IFSul Sapucaia)</strong>.
+            </p>
+          </div>
+          <div class="shrink-0 flex flex-col sm:flex-row gap-2">
+            <button type="button" onclick="loadCoffeeMakerExample(); switchTab('calc');"
+              class="px-4 py-2.5 rounded-xl bg-ifgreen-700 hover:bg-ifgreen-800 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
+              <span>☕</span>
+              <span>Testar Exemplo Resolvido na Calculadora</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- What is Eco-indicator 99 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-ifgreen-700 text-white flex items-center justify-center text-xs">mPt</span>
+              O que são Milipontos (mPt)?
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              É uma pontuação única que agrega três categorias de danos ambientais: <strong>Saúde Humana</strong>, <strong>Qualidade dos Ecossistemas</strong> e <strong>Esgotamento de Recursos</strong>. Quanto <strong>maior</strong> o valor em mPt, maior o dano ambiental. Valores <strong>negativos (-)</strong> representam benefícios ambientais (impactos evitados pela reciclagem ou logística reversa).
+            </p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-slate-700 text-white flex items-center justify-center text-xs">CO₂</span>
+              Pegada de Carbono (kg CO₂e)
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Apresentada como métrica complementar para expressar o potencial de aquecimento global em quilogramas de dióxido de carbono equivalente. Permite comparar facilmente o peso climático das escolhas de energia elétrica, combustíveis e materiais.
+            </p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-amber-600 text-white flex items-center justify-center text-xs">🇧🇷</span>
+              Adaptação ao Contexto Brasileiro
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Os fatores originais foram calibrados para a realidade industrial e regulatória do Brasil: matriz elétrica predominantemente renovável (com bandeiras tarifárias da ANEEL), logística rodoviária/cabotagem/importação e cenários da <strong>PNRS (Lei nº 12.305/2010)</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Steps of Eco-indicator 99 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+          <span>🧭</span> Os 5 Passos da Metodologia na Prática
+        </h3>
+        <div class="space-y-4">
+          <!-- Step 1 -->
+          <div class="flex gap-4 p-4 rounded-xl bg-ifgreen-50/60 border border-ifgreen-200">
+            <div class="w-9 h-9 rounded-xl bg-ifgreen-700 text-white font-extrabold flex items-center justify-center shrink-0">1</div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base">Definir a Unidade Funcional e a Vida Útil do Produto</h4>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                Nunca compare produtos apenas pelo peso; compare pela <strong>função que eles entregam ao usuário</strong> ao longo de um período definido.
+                <br /><span class="text-ifgreen-800 font-medium">Exemplo:</span> <em>"Preparar 2 garrafas de café por dia (1 litro/dia) durante 5 anos de vida útil doméstica (total de 3.650 ciclos)."</em>
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="w-9 h-9 rounded-xl bg-slate-800 text-white font-extrabold flex items-center justify-center shrink-0">2</div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base">Mapear a Árvore de Processos (Berço ao Túmulo)</h4>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                Divida o ciclo de vida do seu projeto nas etapas da calculadora: <strong>(a)</strong> Extração de materiais e componentes prontos, <strong>(b)</strong> Processos de fabricação/transformação, <strong>(c)</strong> Embalagem e transporte, <strong>(d)</strong> Uso e manutenção, e <strong>(e)</strong> Fim de vida (descarte ou retorno).
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="w-9 h-9 rounded-xl bg-slate-800 text-white font-extrabold flex items-center justify-center shrink-0">3</div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base">Quantificar o Inventário (Massas, Perdas, Energia e Distâncias)</h4>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                Levante a Lista de Materiais (BOM). <strong>Regra de Ouro:</strong> Para peças usinadas ou impressas em 3D, lance na matéria-prima o <strong>peso bruto inicial</strong> (incluindo cavacos ou suportes descartados), pois o indicador de processo mede apenas a energia da máquina.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="w-9 h-9 rounded-xl bg-slate-800 text-white font-extrabold flex items-center justify-center shrink-0">4</div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base">Calcular os Indicadores (Quantidade × Fator)</h4>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                Na <strong>Aba 2 (Calculadora ACV)</strong>, selecione cada item e insira a quantidade na unidade solicitada. O sistema multiplica automaticamente pelos fatores em <strong>mPt</strong> e <strong>kg CO₂e</strong> e consolida os subtotais por etapa.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="flex gap-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+            <div class="w-9 h-9 rounded-xl bg-amber-600 text-white font-extrabold flex items-center justify-center shrink-0">5</div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base">Interpretar Resultados, Propor Ecodesign e Checar a Significância</h4>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                Identifique os <em>Hotspots</em> (os 20% de itens que geram 80% do impacto) na <strong>Aba 3</strong>. Salve o projeto atual como <strong>Linha de Base (Projeto A)</strong>, faça melhorias no projeto e compare com o <strong>Projeto B</strong>.
+                <br /><span class="text-amber-900 font-semibold">Regra de Significância do Eco-indicator 99:</span> Ao comparar materiais semelhantes (ex.: PP vs. PEAD), diferenças de <strong>10% a 50%</strong> já são relevantes. Ao comparar materiais de cadeias distintas (ex.: plástico vs. aço ou madeira), a diferença precisa ser <strong>superior a 100% (o dobro)</strong> para ser conclusiva.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Units & PNRS Reference Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Units Guide -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+            <span>📏</span> Guia Rápido de Unidades de Cálculo
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2 px-3 font-bold rounded-tl-lg">Unidade</th>
+                  <th class="py-2 px-3 font-bold">Onde é usada</th>
+                  <th class="py-2 px-3 font-bold rounded-tr-lg">Como calcular</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-600">
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-800">kg</td>
+                  <td class="py-2 px-3">Materiais, moldagem, descarte</td>
+                  <td class="py-2 px-3">Massa em quilogramas (100 g = 0,1 kg)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-800">dm³</td>
+                  <td class="py-2 px-3">Usinagem (remoção de cavaco)</td>
+                  <td class="py-2 px-3">1 dm³ = 1.000 cm³ (≈ 7,85 kg aço ou 2,7 kg Al)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-800">m²</td>
+                  <td class="py-2 px-3">Galvanização, pintura, anodização</td>
+                  <td class="py-2 px-3">Área superficial revestida em metros quadrados</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-800">m</td>
+                  <td class="py-2 px-3">Solda MIG/TIG, corte laser, ultrassom</td>
+                  <td class="py-2 px-3">Comprimento linear do cordão ou corte</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-800">kWh</td>
+                  <td class="py-2 px-3">Eletricidade na fase de uso</td>
+                  <td class="py-2 px-3">(Potência em W × Horas totais) ÷ 1.000</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-800">tkm</td>
+                  <td class="py-2 px-3">Transporte de carga por peso</td>
+                  <td class="py-2 px-3">(Peso da carga em kg ÷ 1.000) × Distância (km)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-800">unid.</td>
+                  <td class="py-2 px-3">Componentes prontos (COTS)</td>
+                  <td class="py-2 px-3">Quantidade de peças (motores, PCIs, rolamentos)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PNRS Concepts -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+            <span>♻️</span> Conceitos da PNRS (Lei nº 12.305/2010) no Fim de Vida
+          </h3>
+          <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <strong class="text-emerald-900 block mb-0.5">1. Destinação Final Ambientalmente Adequada (Gera Créditos Negativos):</strong>
+              Inclui <strong>reutilização</strong>, <strong>reciclagem</strong> (via coleta seletiva ou sucata industrial), <strong>compostagem</strong>, <strong>recuperação</strong> e <strong>aproveitamento energético</strong> (coprocessamento em fornos de cimento). Evita a extração de matéria-prima virgem.
+            </div>
+            <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+              <strong class="text-blue-900 block mb-0.5">2. Logística Reversa Obrigatória:</strong>
+              Restituição estruturada dos resíduos ao setor empresarial para reaproveitamento. No Brasil é obrigatória para: <strong>eletroeletrônicos (REEE), pilhas e baterias, pneus, óleos lubrificantes (OLUC), lâmpadas e agrotóxicos</strong>.
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100 border border-slate-200">
+              <strong class="text-slate-900 block mb-0.5">3. Disposição Final Ambientalmente Adequada (Rejeitos):</strong>
+              Distribuição ordenada apenas de <strong>rejeitos</strong> (aquilo que não tem mais viabilidade técnica/econômica de recuperação) em <strong>aterros sanitários</strong> licenciados (ou Classe I para perigosos), gerando carga ambiental positiva (ocupação de solo).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: CALCULADORA ACV (INVENTÁRIO DO PRODUTO)                      -->
+    <!-- =================================================================== -->
+    <section id="tab-calc" class="space-y-6">
+
+      <!-- Print Only Header Info -->
+      <div class="hidden print-only border-b-2 border-ifgreen-800 pb-4 mb-4">
+        <h2 class="text-xl font-bold text-ifgreen-900">Relatório de Avaliação de Ciclo de Vida (ACV) — EcoProj 99</h2>
+        <p class="text-xs text-slate-600">IFSul — Campus Sapucaia do Sul | Disciplina: Fundamentos de Projetos</p>
+      </div>
+
+      <!-- Educational Mode Intro Card -->
+      <div class="edu-only bg-ifgreen-50 border border-ifgreen-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+        <span class="text-2xl shrink-0">🎓</span>
+        <div class="text-xs sm:text-sm text-ifgreen-950 space-y-1">
+          <p class="font-bold">Bem-vindo ao Modo Educativo (Guiado)!</p>
+          <p class="text-ifgreen-900/90 leading-relaxed">
+            Preencha primeiro o <strong>Bloco 0 (Escopo e Unidade Funcional)</strong> e depois adicione os itens de cada etapa do ciclo de vida do seu produto. Clique nos botões <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-ifgreen-700 text-white text-[11px] font-bold">?</span> para ver dicas de engenharia e alertas metodológicos. Se já dominar a ferramenta, alterne para o <strong>Modo Direto</strong> no topo.
+          </p>
+        </div>
+      </div>
+
+      <!-- BLOCO 0: IDENTIFICAÇÃO E UNIDADE FUNCIONAL -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-ifgreen-700 text-white font-bold text-xs flex items-center justify-center">0</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Identificação do Projeto & Unidade Funcional</h2>
+          </div>
+          <button type="button" onclick="openHelpModal('unidade_funcional')"
+            class="edu-only px-2.5 py-1 rounded-lg bg-ifgreen-50 hover:bg-ifgreen-100 text-ifgreen-800 border border-ifgreen-200 text-xs font-semibold flex items-center gap-1 transition">
+            <span>?</span>
+            <span>O que é Unidade Funcional?</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label for="project-name" class="block text-xs font-bold text-slate-700 mb-1">Nome do Produto / Projeto</label>
+            <input id="project-name" type="text" placeholder="Ex.: Luminária Articulada de Bancada"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ifgreen-600 focus:border-ifgreen-600" />
+          </div>
+          <div>
+            <label for="project-group" class="block text-xs font-bold text-slate-700 mb-1">Integrantes do Grupo / Turma</label>
+            <input id="project-group" type="text" placeholder="Ex.: Ana Silva, João Souza — Turma 2M"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ifgreen-600 focus:border-ifgreen-600" />
+          </div>
+          <div>
+            <label for="project-lifespan" class="block text-xs font-bold text-slate-700 mb-1">Vida Útil Estimada (anos)</label>
+            <input id="project-lifespan" type="number" min="0.1" step="0.5" value="5"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ifgreen-600 focus:border-ifgreen-600" />
+          </div>
+          <div>
+            <label for="project-fu" class="block text-xs font-bold text-slate-700 mb-1">Unidade Funcional (Função entregue)</label>
+            <input id="project-fu" type="text" placeholder="Ex.: Iluminar bancada por 4h/dia durante 5 anos"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ifgreen-600 focus:border-ifgreen-600" />
+          </div>
+        </div>
+      </div>
+
+      <!-- CALCULATOR WORKSPACE: ADD ITEM FORM + INVENTORY TABLE -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- LEFT COLUMN (5 cols): ADD ITEM FORM -->
+        <div class="lg:col-span-5 space-y-4 calc-form-panel">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-ifgreen-700 text-white text-xs flex items-center justify-center">+</span>
+                Adicionar Item ao Inventário
+              </h3>
+              <button type="button" onclick="openHelpModal('etapas')"
+                class="edu-only text-xs font-semibold text-ifgreen-700 hover:underline flex items-center gap-1">
+                <span>?</span> Guia das etapas
+              </button>
+            </div>
+
+            <!-- Stage Selector Pills -->
+            <div class="mb-4">
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">1. Escolha a Etapa do Ciclo de Vida:</label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5" id="stage-selector">
+                <button type="button" data-stage="materiais" onclick="selectStage('materiais')"
+                  class="stage-pill px-2.5 py-2 rounded-xl text-xs font-bold border text-left transition bg-ifgreen-700 text-white border-ifgreen-700">
+                  🧱 Materiais & COTS
+                </button>
+                <button type="button" data-stage="processos" onclick="selectStage('processos')"
+                  class="stage-pill px-2.5 py-2 rounded-xl text-xs font-bold border text-left transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+                  ⚙️ Processos Fab.
+                </button>
+                <button type="button" data-stage="embalagem" onclick="selectStage('embalagem')"
+                  class="stage-pill px-2.5 py-2 rounded-xl text-xs font-bold border text-left transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+                  📦 Embalagem
+                </button>
+                <button type="button" data-stage="transporte" onclick="selectStage('transporte')"
+                  class="stage-pill px-2.5 py-2 rounded-xl text-xs font-bold border text-left transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+                  🚚 Transporte
+                </button>
+                <button type="button" data-stage="uso" onclick="selectStage('uso')"
+                  class="stage-pill px-2.5 py-2 rounded-xl text-xs font-bold border text-left transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+                  ⚡ Uso & Energia
+                </button>
+                <button type="button" data-stage="fim_vida" onclick="selectStage('fim_vida')"
+                  class="stage-pill px-2.5 py-2 rounded-xl text-xs font-bold border text-left transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+                  ♻️ Fim de Vida PNRS
+                </button>
+              </div>
+            </div>
+
+            <!-- Contextual Educational Tip Box per Stage -->
+            <div id="stage-edu-tip" class="edu-only mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+              <!-- Filled dynamically by JS -->
+            </div>
+
+            <!-- Subcategory Filter + Keyword Search -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+              <div>
+                <label for="subcat-select" class="block text-xs font-bold text-slate-700 mb-1">2. Subcategoria:</label>
+                <select id="subcat-select" onchange="filterItemsDropdown()"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium bg-white focus:outline-none focus:ring-2 focus:ring-ifgreen-600">
+                </select>
+              </div>
+              <div>
+                <label for="item-search" class="block text-xs font-bold text-slate-700 mb-1">Buscar por palavra-chave:</label>
+                <input id="item-search" type="text" oninput="filterItemsDropdown()" placeholder="Ex.: alumínio, 3D, PET, truck..."
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-ifgreen-600" />
+              </div>
+            </div>
+
+            <!-- Item Dropdown -->
+            <div class="mb-3">
+              <label for="item-select" class="block text-xs font-bold text-slate-700 mb-1">3. Selecione o Material / Processo / Insumo:</label>
+              <select id="item-select" onchange="onItemSelected()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs sm:text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-ifgreen-600">
+              </select>
+            </div>
+
+            <!-- Selected Item Technical Info Card -->
+            <div id="selected-item-info" class="mb-4 p-3 rounded-xl bg-ifgreen-50/70 border border-ifgreen-200/80 text-xs space-y-1">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- AUXILIARY CALCULATOR FOR TRANSPORT (tkm) -->
+            <div id="aux-calc-transport" class="hidden mb-4 p-3.5 rounded-xl bg-blue-50/80 border border-blue-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-blue-900">🧮 Calculadora Auxiliar de Frete (tkm)</span>
+                <span class="text-[11px] text-blue-700">Peso × Distância ÷ 1.000</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-semibold text-blue-900 mb-0.5">Peso da carga (kg)</label>
+                  <input id="aux-trans-kg" type="number" min="0" step="0.1" placeholder="Ex.: 2,5" oninput="calcAuxTransport()"
+                    class="w-full rounded-lg border border-blue-300 bg-white px-2.5 py-1.5 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-blue-900 mb-0.5">Distância (km)</label>
+                  <input id="aux-trans-km" type="number" min="0" step="1" placeholder="Ex.: 1200" oninput="calcAuxTransport()"
+                    class="w-full rounded-lg border border-blue-300 bg-white px-2.5 py-1.5 text-xs" />
+                </div>
+              </div>
+            </div>
+
+            <!-- AUXILIARY CALCULATOR FOR ELECTRICITY (kWh) -->
+            <div id="aux-calc-energy" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-amber-900">⚡ Calculadora Auxiliar de Energia (kWh)</span>
+                <span class="text-[11px] text-amber-800">Potência × Tempo ÷ 1.000</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[11px] font-semibold text-amber-900 mb-0.5">Potência (W)</label>
+                  <input id="aux-en-w" type="number" min="0" step="1" placeholder="Ex.: 800" oninput="calcAuxEnergy()"
+                    class="w-full rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-amber-900 mb-0.5">Horas / dia</label>
+                  <input id="aux-en-hd" type="number" min="0" max="24" step="0.1" placeholder="Ex.: 0,5" oninput="calcAuxEnergy()"
+                    class="w-full rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-amber-900 mb-0.5">Dias / ano</label>
+                  <input id="aux-en-da" type="number" min="0" max="366" step="1" value="365" oninput="calcAuxEnergy()"
+                    class="w-full rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-xs" />
+                </div>
+              </div>
+              <p class="text-[11px] text-amber-800">Multiplica automaticamente pelos anos de vida útil definidos no Bloco 0.</p>
+            </div>
+
+            <!-- Quantity & Custom Component Label -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <div>
+                <label for="item-qty" class="block text-xs font-bold text-slate-700 mb-1">
+                  4. Quantidade (<span id="qty-unit-label" class="text-ifgreen-700">kg</span>):
+                </label>
+                <input id="item-qty" type="number" min="0" step="any" placeholder="Ex.: 0,45"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-ifgreen-600" />
+              </div>
+              <div>
+                <label for="item-note" class="block text-xs font-bold text-slate-700 mb-1">Identificação da Peça (Opcional):</label>
+                <input id="item-note" type="text" placeholder="Ex.: Carcaça superior"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ifgreen-600" />
+              </div>
+            </div>
+
+            <button type="button" onclick="addInventoryItem()"
+              class="w-full py-3 px-4 rounded-xl bg-ifgreen-700 hover:bg-ifgreen-800 active:scale-[0.99] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+              <span>➕</span>
+              <span>Adicionar Item ao Inventário do Produto</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (7 cols): INVENTORY LIST & SUBTOTALS -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Inventário Lançado (BOM & Ciclo de Vida)</h3>
+                <p class="text-xs text-slate-500">Todos os materiais, processos, transportes, energia e cenários de fim de vida do produto.</p>
+              </div>
+              <button type="button" onclick="switchTab('results')"
+                class="no-print px-3.5 py-2 rounded-xl bg-ifgreen-50 hover:bg-ifgreen-100 text-ifgreen-800 border border-ifgreen-200 text-xs font-bold transition flex items-center gap-1.5">
+                <span>📊</span>
+                <span>Ver Gráficos & Comparar</span>
+              </button>
+            </div>
+
+            <!-- Empty State -->
+            <div id="inventory-empty" class="py-12 px-4 text-center border-2 border-dashed border-slate-200 rounded-2xl">
+              <div class="text-4xl mb-2">📋</div>
+              <h4 class="font-bold text-slate-800 text-sm">Nenhum item adicionado ao inventário ainda</h4>
+              <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+                Utilize o painel ao lado para adicionar materiais, processos de fabricação, transporte, consumo elétrico e descarte PNRS — ou carregue o <strong>Exemplo Resolvido (Cafeteira)</strong> no topo.
+              </p>
+            </div>
+
+            <!-- Inventory Table -->
+            <div id="inventory-table-wrap" class="hidden overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <th class="py-2.5 px-3 font-bold rounded-tl-xl">Etapa</th>
+                    <th class="py-2.5 px-3 font-bold">Item / Peça</th>
+                    <th class="py-2.5 px-3 font-bold text-right">Qtd.</th>
+                    <th class="py-2.5 px-3 font-bold text-right">Fator mPt</th>
+                    <th class="py-2.5 px-3 font-bold text-right">Total mPt</th>
+                    <th class="py-2.5 px-3 font-bold text-right">kg CO₂e</th>
+                    <th class="py-2.5 px-2 font-bold text-center rounded-tr-xl no-print">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-tbody" class="divide-y divide-slate-100">
+                </tbody>
+                <tfoot>
+                  <tr class="bg-ifgreen-50 font-extrabold text-ifgreen-950 border-t-2 border-ifgreen-600">
+                    <td colspan="4" class="py-3 px-3 text-right uppercase tracking-wider text-[11px]">Saldo Total do Ciclo de Vida:</td>
+                    <td id="tfoot-mpt" class="py-3 px-3 text-right text-sm">0,0 mPt</td>
+                    <td id="tfoot-co2" class="py-3 px-3 text-right text-sm">0,00</td>
+                    <td class="no-print"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Stage Subtotals Mini Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="stage-cards-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: RESULTADOS, GRÁFICOS & COMPARADOR ECODESIGN                  -->
+    <!-- =================================================================== -->
+    <section id="tab-results" class="hidden space-y-6">
+
+      <!-- Top Action Bar for Results -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Análise de Impacto, Hotspots & Comparador Ecodesign</h2>
+          <p class="text-xs text-slate-600 mt-0.5">Avalie onde estão os maiores impactos do projeto, compare alternativas de ecodesign e exporte o relatório acadêmico.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="saveBaselineProject()"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+            <span>📌</span>
+            <span>Salvar Projeto Atual como Base (A)</span>
+          </button>
+          <button type="button" onclick="printAcademicReport()"
+            class="px-3.5 py-2 rounded-xl bg-ifgreen-700 hover:bg-ifgreen-800 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+            <span>🖨️</span>
+            <span>Gerar Relatório PDF / Imprimir</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 print-break-inside">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Impacto Líquido Total</span>
+          <div id="kpi-total-mpt" class="text-2xl sm:text-3xl font-extrabold text-ifgreen-800 mt-1">0,0 mPt</div>
+          <p class="text-xs text-slate-500 mt-1">Pontuação única Eco-indicator 99</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Pegada de Carbono Total</span>
+          <div id="kpi-total-co2" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">0,00 kg</div>
+          <p class="text-xs text-slate-500 mt-1">Emissões líquidas em kg CO₂e</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Etapa Crítica (Hotspot)</span>
+          <div id="kpi-hotspot-stage" class="text-lg sm:text-xl font-extrabold text-ifred-600 mt-1.5">—</div>
+          <p id="kpi-hotspot-share" class="text-xs text-slate-500 mt-1">Nenhuma carga lançada</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Crédito Fim de Vida (PNRS)</span>
+          <div id="kpi-eol-credit" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0,0 mPt</div>
+          <p class="text-xs text-slate-500 mt-1">Abatimento por reciclagem/reuso</p>
+        </div>
+      </div>
+
+      <!-- Charts Row: Stage Breakdown + Top 5 Pareto Hotspots -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 print-break-inside">
+        <!-- Stage Breakdown Visual Bar Chart -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Contribuição por Etapa do Ciclo de Vida (mPt)</h3>
+              <p class="text-xs text-slate-500">Barras verdes à esquerda indicam créditos ambientais (valores negativos).</p>
+            </div>
+          </div>
+          <div id="chart-stages-container" class="space-y-3.5">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Top 5 Hotspots Pareto -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Top 5 Maiores Impactos (Análise de Pareto)</h3>
+              <p class="text-xs text-slate-500">Foque suas propostas de ecodesign nos itens no topo desta lista.</p>
+            </div>
+            <button type="button" onclick="openHelpModal('pareto')"
+              class="edu-only px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+              ? Dica
+            </button>
+          </div>
+          <div id="chart-top5-container" class="space-y-3">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ECODESIGN COMPARATOR (PROJECT A vs PROJECT B) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm print-break-inside">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">⚖️ Comparador de Alternativas Ecodesign (Projeto A vs. Projeto B)</h3>
+              <button type="button" onclick="openHelpModal('significancia')"
+                class="edu-only px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold hover:bg-amber-200 transition">
+                ? Regra de Significância
+              </button>
+            </div>
+            <p class="text-xs text-slate-600 mt-1">
+              Salve a versão original como <strong>Projeto A (Linha de Base)</strong>, volte à calculadora para testar melhorias (ex.: trocar material, reduzir peso, mudar frete ou aumentar reciclagem) e veja o resultado atualizado como <strong>Projeto B</strong>.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 no-print shrink-0">
+            <button type="button" onclick="saveBaselineProject()"
+              class="px-3.5 py-2 rounded-xl bg-ifgreen-700 hover:bg-ifgreen-800 text-white text-xs font-bold transition">
+              📌 Capturar Projeto A Agora
+            </button>
+            <button id="btn-clear-baseline" type="button" onclick="clearBaselineProject()" class="hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              Limpar Base
+            </button>
+          </div>
+        </div>
+
+        <!-- No Baseline State -->
+        <div id="comparator-empty" class="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center">
+          <p class="text-sm font-bold text-slate-700">Nenhuma Linha de Base (Projeto A) salva ainda.</p>
+          <p class="text-xs text-slate-500 mt-1 max-w-xl mx-auto">
+            Clique em <strong>"Capturar Projeto A Agora"</strong> para congelar o inventário atual como referência. Em seguida, edite os itens na Aba 2 para simular sua proposta de melhoria (Projeto B).
+          </p>
+        </div>
+
+        <!-- Active Comparison View -->
+        <div id="comparator-active" class="hidden space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-bold uppercase text-slate-500">Projeto A (Linha de Base)</span>
+              <div id="comp-a-name" class="text-sm font-bold text-slate-800 mt-0.5 truncate">Projeto Original</div>
+              <div id="comp-a-mpt" class="text-2xl font-extrabold text-slate-900 mt-2">0,0 mPt</div>
+              <div id="comp-a-co2" class="text-xs text-slate-600 mt-0.5">0,00 kg CO₂e</div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-ifgreen-50 border border-ifgreen-200">
+              <span class="text-xs font-bold uppercase text-ifgreen-800">Projeto B (Alternativa Atual)</span>
+              <div id="comp-b-name" class="text-sm font-bold text-ifgreen-900 mt-0.5 truncate">Alternativa Ecodesign</div>
+              <div id="comp-b-mpt" class="text-2xl font-extrabold text-ifgreen-800 mt-2">0,0 mPt</div>
+              <div id="comp-b-co2" class="text-xs text-ifgreen-700 mt-0.5">0,00 kg CO₂e</div>
+            </div>
+
+            <div id="comp-delta-card" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="text-xs font-bold uppercase text-emerald-800">Variação Líquida (B em relação a A)</span>
+              <div id="comp-delta-pct" class="text-2xl font-extrabold text-emerald-700 mt-2">0,0%</div>
+              <div id="comp-delta-abs" class="text-xs font-semibold text-emerald-800 mt-0.5">0,0 mPt | 0,00 kg CO₂e</div>
+            </div>
+          </div>
+
+          <!-- Methodological Significance Alert -->
+          <div id="comp-significance-box" class="p-4 rounded-xl border text-xs leading-relaxed">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Conclusion / Engineering Notes for Report -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm print-break-inside">
+        <label for="report-conclusion" class="block text-base font-extrabold text-slate-900 mb-1">
+          📝 Parecer Técnico de Engenharia & Propostas de Melhoria (Para o Relatório)
+        </label>
+        <p class="text-xs text-slate-500 mb-3 no-print">
+          Registre aqui a interpretação do grupo sobre os resultados, os pontos críticos identificados e as decisões de projeto tomadas. Este texto sairá automaticamente no relatório impresso/PDF.
+        </p>
+        <textarea id="report-conclusion" rows="4"
+          placeholder="Escreva aqui a análise crítica do grupo: Qual etapa concentrou maior impacto? Quais substituições de materiais, processos ou fim de vida foram testadas e qual foi o ganho ambiental obtido?"
+          class="w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-ifgreen-600"></textarea>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-10 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-700">EcoProj 99</strong> — IFSul Campus Sapucaia do Sul | Disciplina: Fundamentos de Projetos
+      </div>
+      <div>
+        Base metodológica: <em>Eco-indicator 99 Manual for Designers</em> (adaptado ao Brasil e à PNRS — Lei nº 12.305/2010).
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- EDUCATIONAL POPUP / MODAL SYSTEM                                      -->
+  <!-- ===================================================================== -->
+  <div id="edu-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+      <div id="modal-header" class="bg-ifgreen-800 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-icon" class="text-xl">🎓</span>
+          <h3 id="modal-title" class="font-extrabold text-base">Dica Metodológica</h3>
+        </div>
+        <button type="button" onclick="closeEduModal()" class="text-white/80 hover:text-white text-xl font-bold leading-none px-1">&times;</button>
+      </div>
+      <div id="modal-body" class="p-5 text-sm text-slate-700 space-y-3 leading-relaxed max-h-[70vh] overflow-y-auto">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="bg-slate-50 px-5 py-3 border-t border-slate-200 flex items-center justify-between gap-2">
+        <span class="text-[11px] text-slate-400">Desative avisos automáticos alternando para o Modo Direto.</span>
+        <button type="button" onclick="closeEduModal()"
+          class="px-4 py-2 rounded-xl bg-ifgreen-700 hover:bg-ifgreen-800 text-white text-xs font-bold transition">
+          Entendi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CONFIRMATION / MESSAGE TOAST -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-medium flex items-center gap-2.5 no-print">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">Operação realizada!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE BRAZILIAN ECO-INDICATOR 99 DATABASE & APP LOGIC              -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * DATABASE OF BRAZILIAN-ADAPTED ECO-INDICATOR 99 FACTORS + CARBON FOOTPRINT (kg CO2e)
+     * Organized by Lifecycle Stage and Subcategory.
+     */
+    const ECO_DATABASE = {
+      materiais: {
+        label: 'Materiais & Componentes Prontos',
+        icon: '🧱',
+        eduTip: '<strong>Dica de Engenharia (Materiais):</strong> Informe a massa em <strong>kg</strong> (100 g = 0,1 kg). Se a peça passar por usinagem ou impressão 3D, lance aqui o <strong>peso bruto inicial</strong> (incluindo cavacos ou suportes perdidos). Para motores, PCIs e rolamentos prontos, use a subcategoria <em>Componentes Prontos (COTS)</em> em unidades.',
+        subcategories: {
+          'Metais Ferrosos': [
+            { id: 'fer_1', name: 'Aço carbono laminado / comum (Produção média)', unit: 'kg', mpt: 86, co2: 1.95, note: 'Aço estrutural SAE 1020/1045, chapas e perfis com teor médio europeu/global de sucata (~20%).' },
+            { id: 'fer_2', name: 'Aço 100% primário (Alto-forno / Minério de ferro)', unit: 'kg', mpt: 94, co2: 2.25, note: 'Produção integral via alto-forno e aciaria a oxigênio sem adição de sucata reciclada.' },
+            { id: 'fer_3', name: 'Aço 100% reciclado (Forno elétrico a arco)', unit: 'kg', mpt: 24, co2: 0.65, note: 'Vergalhões CA-50 e perfis produzidos em aciaria elétrica a partir de sucata ferrosa. Evite aplicar crédito duplicado no fim de vida!', alertType: 'recycled_input' },
+            { id: 'fer_4', name: 'Ferro fundido cinzento / nodular', unit: 'kg', mpt: 240, co2: 2.10, note: 'Blocos de motor, carcaças de redutores, bases de máquinas e conexões fundidas.' },
+            { id: 'fer_5', name: 'Chapa de aço galvanizado (Zincado a fogo)', unit: 'kg', mpt: 135, co2: 2.45, note: 'Já inclui a camada de zinco protetora (calhas, telhas metálicas, gabinetes). Não some galvanização novamente na aba de processos.' },
+            { id: 'fer_6', name: 'Aço inoxidável austenítico (Inox 304 / 316)', unit: 'kg', mpt: 920, co2: 5.70, note: 'Alto impacto devido ao teor de Níquel (~8-10%) e Cromo (~18%). Use apenas onde houver exigência sanitária ou corrosiva.' }
+          ],
+          'Metais Não Ferrosos': [
+            { id: 'nfer_1', name: 'Alumínio 100% primário (Bauxita -> Eletrólise)', unit: 'kg', mpt: 780, co2: 11.50, note: 'Altíssimo consumo elétrico na redução da alumina. No fim de vida gera grande crédito se reciclado.' },
+            { id: 'nfer_2', name: 'Alumínio 100% reciclado (Secundário)', unit: 'kg', mpt: 60, co2: 0.85, note: 'Impacto 13x menor que o primário! Ideal para peças fundidas ou perfis reciclados. Não aplique crédito duplo no fim de vida.', alertType: 'recycled_input' },
+            { id: 'nfer_3', name: 'Alumínio mix médio comercial (Brasil ~50% reciclado)', unit: 'kg', mpt: 420, co2: 6.20, note: 'Estimativa representativa para perfis e chapas comerciais sem certificação de origem.' },
+            { id: 'nfer_4', name: 'Cobre eletrolítico (Fios, barramentos, tubos)', unit: 'kg', mpt: 1400, co2: 3.80, note: 'Um dos maiores impactos entre metais industriais comuns. Otimize o comprimento e bitola de cabos.' },
+            { id: 'nfer_5', name: 'Latão (Liga Cobre-Zinco ~60/40)', unit: 'kg', mpt: 1900, co2: 3.60, note: 'Válvulas hidráulicas, conexões pneumáticas, terminais elétricos e buchas.' },
+            { id: 'nfer_6', name: 'Zinco primário / Zamak (Injeção sob pressão)', unit: 'kg', mpt: 3200, co2: 3.90, note: 'Dobradiças, maçanetas, fechos e peças técnicas injetadas sob pressão.' },
+            { id: 'nfer_7', name: 'Chumbo primário (Baterias / Contrapesos)', unit: 'kg', mpt: 640, co2: 1.65, note: 'Metal pesado tóxico. No Brasil possui logística reversa obrigatória com >95% de recuperação.' },
+            { id: 'nfer_8', name: 'Níquel primário (Ligas especiais / Revestimentos)', unit: 'kg', mpt: 5200, co2: 12.50, note: 'Impacto extremamente elevado. Presente em resistências NiCr e aços inoxidáveis.' },
+            { id: 'nfer_9', name: 'Estanho (Solda eletrônica Sn/Ag/Cu)', unit: 'kg', mpt: 12000, co2: 16.00, note: 'Usado em pequenas quantidades na soldagem de placas eletrônicas (PCIs).' }
+          ],
+          'Polímeros & Elastômeros': [
+            { id: 'pol_1', name: 'PP — Polipropileno (Grânulos virgens)', unit: 'kg', mpt: 300, co2: 1.95, note: 'Plástico leve e versátil (tampas, baldes, carcaças, autopeças). Boa reciclabilidade no Brasil.' },
+            { id: 'pol_2', name: 'PEAD — Polietileno de Alta Densidade', unit: 'kg', mpt: 330, co2: 1.90, note: 'Frascos, bombonas, caixas plásticas, tubos e peças sopradas ou injetadas.' },
+            { id: 'pol_3', name: 'PEBD / PELBD — Polietileno de Baixa Densidade', unit: 'kg', mpt: 360, co2: 2.15, note: 'Filmes flexíveis, sacolas, mangueiras flexíveis e tampas maleáveis.' },
+            { id: 'pol_4', name: 'PET — Politereftalato de Etileno (Grau garrafa/injeção)', unit: 'kg', mpt: 390, co2: 2.90, note: 'Garrafas, frascos transparentes e filamentos 3D (PETG similar). Excelente cadeia de reciclagem no Brasil.' },
+            { id: 'pol_5', name: 'PS / PSAI — Poliestireno (Cristal / Alto Impacto)', unit: 'kg', mpt: 330, co2: 2.60, note: 'Copos descartáveis, gabinetes internos de geladeira e peças termoformadas.' },
+            { id: 'pol_6', name: 'EPS — Poliestireno Expandido (Isopor®)', unit: 'kg', mpt: 360, co2: 2.95, note: 'Isolamento térmico e calços de proteção contra impacto (densidade muito baixa: 15-30 kg/m³).' },
+            { id: 'pol_7', name: 'PVC Rígido (Tubos, perfis, conexões)', unit: 'kg', mpt: 250, co2: 2.10, note: 'Tubulações hidráulicas/elétricas e esquadrias. Baixo impacto na produção, mas exige cuidado no fim de vida.' },
+            { id: 'pol_8', name: 'PVC Flexível (Plastificado — cabos, mangueiras)', unit: 'kg', mpt: 240, co2: 2.35, note: 'Capa isolante de fios elétricos, mangueiras flexíveis e laminados.' },
+            { id: 'pol_9', name: 'ABS — Acrilonitrila Butadieno Estireno', unit: 'kg', mpt: 400, co2: 3.30, note: 'Carcaças de eletrodomésticos, ferramentas elétricas, brinquedos e filamento de impressão 3D.' },
+            { id: 'pol_10', name: 'PC — Policarbonato (Visores, lentes, carcaças)', unit: 'kg', mpt: 510, co2: 5.50, note: 'Plástico de engenharia transparente de alta resistência ao impacto.' },
+            { id: 'pol_11', name: 'PA 6 / PA 66 — Poliamida (Nylon técnico)', unit: 'kg', mpt: 630, co2: 6.80, note: 'Engrenagens, buchas, abraçadeiras, carcaças de ferramentas e pó SLS 3D.' },
+            { id: 'pol_12', name: 'POM — Poliacetal (Delrin® — engrenagens/precisão)', unit: 'kg', mpt: 540, co2: 3.80, note: 'Peças mecânicas de baixo atrito e alta estabilidade dimensional.' },
+            { id: 'pol_13', name: 'PMMA — Polimetilmetacrilato (Acrílico)', unit: 'kg', mpt: 520, co2: 4.90, note: 'Chapas acrílicas cortadas a laser, difusores ópticos e displays.' },
+            { id: 'pol_14', name: 'PU — Espuma Flexível / Rígida de Poliuretano', unit: 'kg', mpt: 440, co2: 3.90, note: 'Estofados, assentos, isolamentos térmicos de refrigeradores e rodízios.' },
+            { id: 'pol_15', name: 'PLA — Poliácido Lático (Biopolímero para Impressão 3D)', unit: 'kg', mpt: 290, co2: 1.85, note: 'Polímero de fonte renovável (milho/cana) muito usado em prototipagem FDM. Compostável apenas em usina industrial.' },
+            { id: 'pol_16', name: 'Borracha Sintética (SBR / EPDM / NBR — Pneus e vedações)', unit: 'kg', mpt: 360, co2: 2.85, note: 'Pneus, mangueiras automotivas, correias, retentores e coxins.' },
+            { id: 'pol_17', name: 'Borracha Natural (Látex / Seringueira)', unit: 'kg', mpt: 210, co2: 1.40, note: 'Menor pegada fóssil que borracha sintética; usada em pneus pesados, luvas e amortecedores.' },
+            { id: 'pol_18', name: 'Silicone (Borracha de silicone técnico)', unit: 'kg', mpt: 580, co2: 4.50, note: 'Anéis de vedação (O-rings) de alta temperatura, utensílios culinários e isoladores.' }
+          ],
+          'Componentes Prontos (COTS por Porte)': [
+            { id: 'cots_1', name: 'Motor Elétrico Pequeno (Micro-motor / 50–150 W)', unit: 'unid.', mpt: 320, co2: 3.20, note: 'Massa típica: 0,6–1,2 kg. Inclui aço silício, enrolamento de cobre e carcaça.' },
+            { id: 'cots_2', name: 'Motor Elétrico Médio (Indução CA 1 a 3 CV)', unit: 'unid.', mpt: 4200, co2: 45.0, note: 'Massa típica: 12–22 kg (bombas, ventiladores, compressores). Forte peso do cobre.' },
+            { id: 'cots_3', name: 'Motor Elétrico Grande (Industrial 10 a 20 CV)', unit: 'unid.', mpt: 19500, co2: 205.0, note: 'Massa típica: 65–110 kg. Se souber o peso exato, ajuste proporcionalmente.' },
+            { id: 'cots_4', name: 'Placa de Circuito Impresso (PCI) Pequena (~5x5 cm)', unit: 'unid.', mpt: 180, co2: 1.15, note: 'Massa: 15–30 g. Fonte simples, placa de LED ou sensor básico.' },
+            { id: 'cots_5', name: 'Placa de Circuito Impresso (PCI) Média (~12x15 cm)', unit: 'unid.', mpt: 950, co2: 6.20, note: 'Massa: 100–180 g. Placa de controle microcontrolada / inversora. Alto impacto por grama (ouro, estanho, silício).' },
+            { id: 'cots_6', name: 'Placa de Circuito Impresso (PCI) Grande (~25x30 cm)', unit: 'unid.', mpt: 4800, co2: 30.0, note: 'Massa: 0,5–1,0 kg. Inversor de frequência, CLP ou placa de potência industrial.' },
+            { id: 'cots_7', name: 'Ventoinha / Cooler Axial Pequeno (40 a 80 mm)', unit: 'unid.', mpt: 55, co2: 0.48, note: 'Massa: 40–90 g. Refrigeração de fontes e gabinetes eletrônicos.' },
+            { id: 'cots_8', name: 'Ventoinha / Microventilador Médio (120x120 mm)', unit: 'unid.', mpt: 210, co2: 1.75, note: 'Massa: 250–450 g. Carcaça metálica ou plástica com bobina de cobre.' },
+            { id: 'cots_9', name: 'Ventilador / Exaustor Centrífugo Grande', unit: 'unid.', mpt: 1650, co2: 16.0, note: 'Massa: 3,5–7,0 kg. Exaustores industriais e unidades condensadoras.' },
+            { id: 'cots_10', name: 'Rolamento Rígido de Esferas Pequeno (Eixo 8–15 mm)', unit: 'unid.', mpt: 28, co2: 0.20, note: 'Massa: 20–45 g (ex.: série 608 / 6202) em aço cromo SAE 52100.' },
+            { id: 'cots_11', name: 'Rolamento Rígido / Autocompensador Médio (Eixo 30–40 mm)', unit: 'unid.', mpt: 240, co2: 1.90, note: 'Massa: 200–600 g (ex.: série 6206 / 6308).' },
+            { id: 'cots_12', name: 'Rolamento Industrial Pesado / Mancal Grande (Eixo ≥ 80 mm)', unit: 'unid.', mpt: 3100, co2: 23.0, note: 'Massa: 3,5–8,0 kg. Aço liga retificado de precisão.' },
+            { id: 'cots_13', name: 'Resistência Elétrica Pequena (40 a 300 W — Cafeteira/3D)', unit: 'unid.', mpt: 95, co2: 0.80, note: 'Massa: 30–120 g. Tubo inox, óxido de magnésio e fio NiCr.' },
+            { id: 'cots_14', name: 'Resistência Elétrica Média (1,5 a 4 kW — Forno/Boiler)', unit: 'unid.', mpt: 520, co2: 4.20, note: 'Massa: 300–800 g. Alta contribuição do níquel e cobre/latão.' },
+            { id: 'cots_15', name: 'Banco de Resistências Industriais Grande (> 10 kW)', unit: 'unid.', mpt: 4100, co2: 35.0, note: 'Massa: 4–10 kg. Aquecimento industrial de ar ou fluidos.' },
+            { id: 'cots_16', name: 'Lâmpada / Módulo LED Pequeno (9 W / Fita 1 m)', unit: 'unid.', mpt: 65, co2: 0.60, note: 'Massa: 40–80 g. Bulbo LED residencial ou barra LED.' },
+            { id: 'cots_17', name: 'Luminária / Refletor LED Médio (36 a 50 W)', unit: 'unid.', mpt: 480, co2: 4.75, note: 'Massa: 0,6–1,5 kg. Corpo em alumínio injetado, vidro e driver.' },
+            { id: 'cots_18', name: 'Luminária Industrial High-Bay Grande (150 a 200 W)', unit: 'unid.', mpt: 1950, co2: 20.0, note: 'Massa: 3,5–6,5 kg. Dissipador robusto e driver selado.' },
+            { id: 'cots_19', name: 'Kit Parafusos/Porcas Aço Zincado Pequeno (10 un. M3–M5)', unit: 'unid.', mpt: 4.5, co2: 0.08, note: 'Massa do kit: ~20–40 g.' },
+            { id: 'cots_20', name: 'Kit Parafusos/Porcas Aço Zincado Médio (10 un. M8–M12)', unit: 'unid.', mpt: 48, co2: 0.85, note: 'Massa do kit: ~250–500 g.' },
+            { id: 'cots_21', name: 'Kit Parafusos Estruturais Grande (10 un. M16–M24)', unit: 'unid.', mpt: 380, co2: 7.15, note: 'Massa do kit: ~2,0–4,5 kg.' },
+            { id: 'cots_22', name: 'Cabo Elétrico Flexível Pequeno (2x0,75 mm² — 1,5 m)', unit: 'unid.', mpt: 75, co2: 0.38, note: 'Massa: ~90–130 g. Rabicho de força de eletrodomésticos.' },
+            { id: 'cots_23', name: 'Cabo Elétrico / Chicote Médio (3x2,5 mm² — 3 m)', unit: 'unid.', mpt: 380, co2: 1.75, note: 'Massa: ~450–650 g.' },
+            { id: 'cots_24', name: 'Cabo de Potência Industrial Grande (4x10 mm² — 5 m)', unit: 'unid.', mpt: 2400, co2: 10.2, note: 'Massa: ~2,5–3,5 kg.' },
+            { id: 'cots_25', name: 'Fonte Chaveada / Transformador Pequeno (12V 2A / 24 W)', unit: 'unid.', mpt: 220, co2: 1.60, note: 'Massa: ~120–200 g.' },
+            { id: 'cots_26', name: 'Fonte Chaveada Industrial Trilho DIN Média (240 W)', unit: 'unid.', mpt: 1150, co2: 8.50, note: 'Massa: ~0,8–1,3 kg.' },
+            { id: 'cots_27', name: 'Bateria Li-ion Pequena (1 célula 18650 — 2.500 mAh)', unit: 'unid.', mpt: 85, co2: 0.58, note: 'Massa: ~45–50 g. Obrigatória logística reversa no fim de vida.' },
+            { id: 'cots_28', name: 'Pack Bateria Li-ion Médio (Ferramenta 18V / Notebook)', unit: 'unid.', mpt: 1100, co2: 7.75, note: 'Massa: ~550–750 g (5 a 10 células + BMS).' }
+          ],
+          'Construção Civil, Madeira & Vidro': [
+            { id: 'con_1', name: 'Madeira maciça serrada (Pinus / Eucalipto / Certificada)', unit: 'kg', mpt: 6.6, co2: 0.35, note: 'Um dos menores impactos do manual! Carbono biogênico considerado neutro (sem crédito de sequestro).' },
+            { id: 'con_2', name: 'Chapa de madeira reconstituída (MDF / MDP / Compensado)', unit: 'kg', mpt: 39, co2: 0.92, note: 'Marcenaria, móveis, gabinetes e caixas estruturais (inclui resinas ureia-formaldeído).' },
+            { id: 'con_3', name: 'Vidro plano comum / Float incolor', unit: 'kg', mpt: 49, co2: 1.08, note: 'Tampos, visores, janelas e portas de vidro.' },
+            { id: 'con_4', name: 'Vidro doméstico / Jarra / Frasco transparente', unit: 'kg', mpt: 58, co2: 0.98, note: 'Baseado em vidro branco com ~55% de caco reciclado (ex.: jarra de cafeteira).' },
+            { id: 'con_5', name: 'Concreto simples não armado (2.200 kg/m³)', unit: 'kg', mpt: 3.8, co2: 0.13, note: 'Bases, contrapesos de máquinas de lavar e fundações simples.' },
+            { id: 'con_6', name: 'Concreto armado estrutural (Fck 25–30 MPa)', unit: 'kg', mpt: 6.5, co2: 0.19, note: 'Inclui ~3,5–4% de vergalhão de aço em massa.' },
+            { id: 'con_7', name: 'Cimento Portland (CP-II / CP-III / CP-IV)', unit: 'kg', mpt: 20, co2: 0.72, note: 'No Brasil possui menor pegada de CO₂ que a média global pelo uso de escória e pozolana.' },
+            { id: 'con_8', name: 'Cerâmica vermelha (Tijolo / Telha) / Porcelanato médio', unit: 'kg', mpt: 32, co2: 0.35, note: 'Alvenaria e revestimentos cerâmicos.' },
+            { id: 'con_9', name: 'Lã de rocha / Lã de vidro (Isolamento termoacústico)', unit: 'kg', mpt: 61, co2: 1.30, note: 'Isolamento de fornos, estufas, dutos e divisórias.' }
+          ],
+          'Químicos, Tintas & Gases Industriais': [
+            { id: 'qui_1', name: 'Água tratada / industrial (Processo e limpeza)', unit: 'kg', mpt: 0.0026, co2: 0.0003, note: '1 litro = 1 kg. Desconsidera escassez hídrica local.' },
+            { id: 'qui_2', name: 'Água desmineralizada / deionizada', unit: 'kg', mpt: 0.026, co2: 0.0025, note: 'Caldeiras, baterias e formulações químicas.' },
+            { id: 'qui_3', name: 'Tinta acrílica / base água (Baixo VOC)', unit: 'kg', mpt: 190, co2: 2.15, note: 'Menor emissão de compostos orgânicos voláteis que esmaltes sintéticos.' },
+            { id: 'qui_4', name: 'Tinta sintética / Esmalte / Verniz base solvente', unit: 'kg', mpt: 520, co2: 4.15, note: 'Inclui produção da tinta e emissão atmosférica dos solventes durante a secagem.' },
+            { id: 'qui_5', name: 'Óleo lubrificante mineral / hidráulico (Produção)', unit: 'kg', mpt: 230, co2: 1.30, note: 'Redutores, sistemas hidráulicos e motores. Lembre-se da logística reversa (OLUC) no fim de vida.' },
+            { id: 'qui_6', name: 'Solventes orgânicos (Acetona / Álcool Isopropílico / Thinner)', unit: 'kg', mpt: 240, co2: 2.60, note: 'Limpeza de peças, placas eletrônicas e pós-processamento SLA 3D.' },
+            { id: 'qui_7', name: 'Gás refrigerante R134a (Apenas produção)', unit: 'kg', mpt: 150, co2: 10.0, note: 'ATENÇÃO: A produção custa 150 mPt/kg, mas o vazamento de 1 kg para a atmosfera gera 7.300 mPt!', alertType: 'refrigerant' },
+            { id: 'qui_8', name: 'Gás refrigerante R410A (Apenas produção)', unit: 'kg', mpt: 170, co2: 11.0, note: 'ATENÇÃO: O vazamento de 1 kg de R410A gera ~9.500 mPt (~2.088 kg CO₂e)!', alertType: 'refrigerant' },
+            { id: 'qui_9', name: 'Gás refrigerante natural R600a (Isobutano)', unit: 'kg', mpt: 190, co2: 0.80, note: 'Alternativa ecológica moderna para geladeiras: vazamento gera apenas ~15 mPt/kg.' }
+          ]
+        }
+      },
+
+      processos: {
+        label: 'Processos de Fabricação',
+        icon: '⚙️',
+        eduTip: '<strong>Atenção às Unidades dos Processos:</strong> Diferente dos materiais (em kg), processos usam unidades específicas: <strong>kg</strong> (injeção, impressão 3D, fundição), <strong>dm³</strong> (usinagem: 1 dm³ = 1.000 cm³), <strong>m²</strong> (galvanização, pintura eletrostática) ou <strong>m</strong> (solda, corte laser). Os valores medem apenas a energia/insumos da máquina — não o material base.',
+        subcategories: {
+          'Processos de Metais': [
+            { id: 'pmet_1', name: 'Laminação de chapa metálica a partir de bloco', unit: 'kg', mpt: 30, co2: 0.30, note: 'Transformação de tarugo/placa em chapa.' },
+            { id: 'pmet_2', name: 'Estampagem / Prensagem mecânica (Deformação)', unit: 'kg', mpt: 23, co2: 0.22, note: 'Considere apenas a massa da região deformada na prensa.' },
+            { id: 'pmet_3', name: 'Extrusão de perfis de alumínio', unit: 'kg', mpt: 72, co2: 0.68, note: 'Perfis estruturais, dissipadores de calor e esquadrias.' },
+            { id: 'pmet_4', name: 'Usinagem de metais (Torneamento, Fresamento, Furação)', unit: 'dm³', mpt: 800, co2: 7.50, note: 'Unidade: dm³ de cavaco REMOVIDO (1 dm³ = 1.000 cm³). Lembre-se de somar o peso do cavaco perdido na matéria-prima!', alertType: 'machining' },
+            { id: 'pmet_5', name: 'Fundição em areia (Ferro fundido / Aço)', unit: 'kg', mpt: 45, co2: 0.52, note: 'Fusão em forno + moldagem em areia (sem incluir o metal base).' },
+            { id: 'pmet_6', name: 'Injeção sob pressão — Alumínio / Zamak (Die casting)', unit: 'kg', mpt: 65, co2: 0.70, note: 'Fundição sob alta pressão em molde metálico.' },
+            { id: 'pmet_7', name: 'Corte a laser fibra (Chapa aço carbono ~2 mm)', unit: 'm', mpt: 0.85, co2: 0.011, note: 'Por metro linear de perímetro cortado (energia + gás auxiliar).' },
+            { id: 'pmet_8', name: 'Soldagem MIG / MAG (Aço carbono)', unit: 'm', mpt: 18, co2: 0.20, note: 'Por metro linear de cordão de solda (inclui arame, gás e eletricidade).' },
+            { id: 'pmet_9', name: 'Soldagem TIG (Aço inox / Alumínio)', unit: 'm', mpt: 28, co2: 0.28, note: 'Por metro linear de cordão (maior consumo energético e de argônio puro).' },
+            { id: 'pmet_10', name: 'Soldagem a ponto — Alumínio (Ø 7 mm)', unit: 'unid.', mpt: 2.7, co2: 0.025, note: 'Por ponto de solda por resistência.' },
+            { id: 'pmet_11', name: 'Dobra de chapa — Aço carbono (1 m × 1 mm)', unit: 'unid.', mpt: 0.00008, co2: 0.000001, note: 'Impacto mecânico quase desprezível por dobra.' },
+            { id: 'pmet_12', name: 'Galvanização eletrolítica (Zincagem branca/amarela)', unit: 'm²', mpt: 130, co2: 0.58, note: 'Banho galvânico (2,5 µm) por m² de área superficial tratada.' },
+            { id: 'pmet_13', name: 'Galvanização a fogo (Imersão a quente — 100 µm)', unit: 'm²', mpt: 3300, co2: 3.70, note: 'Inclui o zinco depositado (estruturas externas e postes). Não somar se já escolheu chapa galvanizada.' },
+            { id: 'pmet_14', name: 'Anodização de alumínio (Natural / Colorida — 15 µm)', unit: 'm²', mpt: 95, co2: 1.00, note: 'Tratamento eletroquímico de proteção e acabamento superficial.' },
+            { id: 'pmet_15', name: 'Pintura eletrostática a pó (Epóxi / Poliéster)', unit: 'm²', mpt: 85, co2: 0.80, note: 'Aplicação a pó + cura em estufa por m² pintado.' }
+          ],
+          'Processos de Polímeros & Impressão 3D': [
+            { id: 'ppol_1', name: 'Moldagem por injeção — Commodities (PP, PE, PS, ABS)', unit: 'kg', mpt: 21, co2: 0.32, note: 'Processo industrial padrão para peças plásticas seriadas.' },
+            { id: 'ppol_2', name: 'Moldagem por injeção — Engenharia (PC, PA, POM, PVC)', unit: 'kg', mpt: 44, co2: 0.62, note: 'Exige temperaturas e pressões mais elevadas.' },
+            { id: 'ppol_3', name: 'Extrusão de filme tubular (Sacolas e embalagens PE)', unit: 'kg', mpt: 2.1, co2: 0.04, note: 'Alta produtividade energética por quilo extrudado.' },
+            { id: 'ppol_4', name: 'Extrusão de tubos, perfis, chapas e filamento 3D', unit: 'kg', mpt: 12, co2: 0.20, note: 'Perfis de PVC, tubos PEAD e fabricação de filamentos.' },
+            { id: 'ppol_5', name: 'Termoformagem a vácuo (Vacuum forming)', unit: 'kg', mpt: 9.1, co2: 0.16, note: 'Bandejas, blisters e gabinetes internos a partir de chapas.' },
+            { id: 'ppol_6', name: 'Moldagem por sopro (Frascos PEAD / Garrafas PET)', unit: 'kg', mpt: 28, co2: 0.45, note: 'Extrusão-sopro ou injeção-sopro de embalagens ocas.' },
+            { id: 'ppol_7', name: 'Rotomoldagem (Caixas d’água, tanques, peças grandes)', unit: 'kg', mpt: 38, co2: 0.58, note: 'Ciclo térmico mais longo que a injeção.' },
+            { id: 'ppol_8', name: 'Impressão 3D — FDM / FFF (Filamento PLA, ABS, PETG)', unit: 'kg', mpt: 45, co2: 0.72, note: 'Consumo elétrico da extrusora e mesa aquecida (~1,5–2 kWh/kg). Lembre-se de incluir o peso dos suportes na matéria-prima!', alertType: 'print3d' },
+            { id: 'ppol_9', name: 'Impressão 3D — SLA / DLP (Resina fotopolímero UV)', unit: 'kg', mpt: 65, co2: 1.05, note: 'Inclui cura UV e pós-cura. Lembre-se de somar os suportes descartados na resina.', alertType: 'print3d' },
+            { id: 'ppol_10', name: 'Impressão 3D — SLS (Sinterização a laser PA12 / TPU)', unit: 'kg', mpt: 110, co2: 1.80, note: 'Câmara aquecida a laser industrial (considerando taxa média de reuso do pó).', alertType: 'print3d' },
+            { id: 'ppol_11', name: 'Usinagem de plásticos técnicos (Nylon, POM, Acrílico)', unit: 'dm³', mpt: 6.4, co2: 0.11, note: 'Por dm³ de cavaco removido (muito mais leve energicamente que usinar metal).' },
+            { id: 'ppol_12', name: 'Corte e gravação a laser CO₂ (Acrílico / MDF / Borracha)', unit: 'm', mpt: 0.35, co2: 0.006, note: 'Por metro linear cortado em chapas de 3 a 5 mm.' },
+            { id: 'ppol_13', name: 'Soldagem ultrassônica de termoplásticos', unit: 'm', mpt: 0.098, co2: 0.0012, note: 'União limpa sem adesivos ou parafusos; facilita a reciclagem futura!' },
+            { id: 'ppol_14', name: 'Compressão e vulcanização de borracha', unit: 'kg', mpt: 35, co2: 0.58, note: 'Prensa aquecida para coxins, retentores e vedações.' }
+          ]
+        }
+      },
+
+      embalagem: {
+        label: 'Embalagem & Paletização',
+        icon: '📦',
+        eduTip: '<strong>Dica de Embalagem & Paletes:</strong> Embalagens têm vida útil muito curta, mas protegem o produto contra avarias no transporte. Se usar <strong>paletes retornáveis</strong>, divida o peso do palete (~25 kg para palete PBR de madeira) pelo número médio de viagens (ex.: 20 ciclos = 1,25 kg por envio).',
+        subcategories: {
+          'Papel, Papelão & Madeira': [
+            { id: 'emb_1', name: 'Papelão ondulado (Caixa parda de transporte ~70% reciclado)', unit: 'kg', mpt: 58, co2: 0.88, note: 'Caixas de embarque e divisórias internas.' },
+            { id: 'emb_2', name: 'Cartão / Papelão duplex para embalagem (Cartucho)', unit: 'kg', mpt: 69, co2: 1.00, note: 'Caixas impressas de produtos de consumo, alimentos e remédios.' },
+            { id: 'emb_3', name: 'Papel comum / Kraft (~65% fibras recicladas)', unit: 'kg', mpt: 96, co2: 1.20, note: 'Sacos kraft, papel de embrulho, manuais impressos e filtros descartáveis.' },
+            { id: 'emb_4', name: 'Madeira maciça para paletes / caixotes (Padrão PBR)', unit: 'kg', mpt: 6.6, co2: 0.35, note: 'Excelente desempenho ambiental por kg. Um palete PBR pesa ~25–30 kg.' },
+            { id: 'emb_5', name: 'Chapa de madeira (Compensado / OSB / MDF) para caixas', unit: 'kg', mpt: 39, co2: 0.92, note: 'Engradados fechados para máquinas e exportação.' }
+          ],
+          'Plásticos, Vidro & Metais de Embalagem': [
+            { id: 'emb_6', name: 'Filme Stretch / Shrink (PELBD / PEBD para paletização)', unit: 'kg', mpt: 360, co2: 2.15, note: 'Um palete típico consome entre 0,25 kg e 0,40 kg de filme stretch.' },
+            { id: 'emb_7', name: 'Plástico bolha / Espuma de PEBD', unit: 'kg', mpt: 375, co2: 2.32, note: 'Proteção contra riscos e pequenos impactos.' },
+            { id: 'emb_8', name: 'Isopor® moldado / Calços protetores (EPS)', unit: 'kg', mpt: 360, co2: 2.95, note: 'Berços de proteção para eletrodomésticos e eletrônicos.' },
+            { id: 'emb_9', name: 'Palete plástico retornável (PEAD / PP reciclado)', unit: 'kg', mpt: 145, co2: 1.10, note: 'Compensa apenas em logística fechada com dezenas de ciclos de retorno.' },
+            { id: 'emb_10', name: 'Garrafa / Frasco PET soprado', unit: 'kg', mpt: 390, co2: 2.90, note: 'Embalagens transparentes de bebidas, óleos e cosméticos.' },
+            { id: 'emb_11', name: 'Frasco / Bombona PEAD soprado', unit: 'kg', mpt: 330, co2: 1.95, note: 'Produtos de limpeza, lubrificantes e químicos.' },
+            { id: 'emb_12', name: 'Vidro branco / transparente (Potes e frascos — 55% caco)', unit: 'kg', mpt: 58, co2: 0.98, note: 'Potes de conservas, cosméticos e bebidas.' },
+            { id: 'emb_13', name: 'Vidro marrom / âmbar (Garrafas — 61% caco)', unit: 'kg', mpt: 50, co2: 0.85, note: 'Garrafas de cerveja e frascos farmacêuticos.' },
+            { id: 'emb_14', name: 'Lata de alumínio (Cenário Brasil >95% reciclado)', unit: 'kg', mpt: 85, co2: 1.35, note: 'Considera o ciclo fechado brasileiro de latas de bebidas.' },
+            { id: 'emb_15', name: 'Folha de flandres (Lata de aço estanhado)', unit: 'kg', mpt: 150, co2: 2.58, note: 'Latas de conserva, tintas e aerossóis.' },
+            { id: 'emb_16', name: 'Embalagem cartonada multicamada (Tetra Pak®)', unit: 'kg', mpt: 145, co2: 1.55, note: 'Composição média: 75% papel cartão, 20% polietileno, 5% alumínio.' }
+          ]
+        }
+      },
+
+      transporte: {
+        label: 'Transporte Nacional & Importação',
+        icon: '🚚',
+        eduTip: '<strong>Como calcular tkm (tonelada-quilômetro):</strong> Use a calculadora azul abaixo! Basta digitar o peso do produto embalado em <strong>kg</strong> e a distância percorrida em <strong>km</strong>. Note como o <strong>Navio Porta-Contêineres (1,1 mPt/tkm)</strong> impacta 20x menos por km do que caminhões e 72x menos que aviões!',
+        subcategories: {
+          'Transporte Rodoviário & Urbano (Brasil)': [
+            { id: 'tra_1', name: 'Caminhão Truck / Pesado (28 t — Interestadual Brasil)', unit: 'tkm', mpt: 22, co2: 0.13, note: 'Modal padrão para transporte de cargas entre estados no Brasil.' },
+            { id: 'tra_2', name: 'Carreta / Bitrem / Rodotrem (≥ 40 t — Longa distância)', unit: 'tkm', mpt: 15, co2: 0.085, note: 'Grandes corredores rodoviários e cargas fechadas paletizadas.' },
+            { id: 'tra_3', name: 'Caminhão Toco / Semipesado (16 t — Distribuição regional)', unit: 'tkm', mpt: 34, co2: 0.21, note: 'Entregas regionais e abastecimento urbano.' },
+            { id: 'tra_4', name: 'Utilitário leve / VUC / Van (Fiorino, Sprinter < 3,5 t)', unit: 'tkm', mpt: 140, co2: 0.90, note: 'Entregas urbanas fracionadas (last-mile) com baixa taxa de ocupação.' },
+            { id: 'tra_5', name: 'Caminhão Truck por Volume (Cargas leves e volumosas)', unit: 'm³·km', mpt: 8, co2: 0.05, note: 'Use quando o baú lota por volume (m³) antes de atingir o limite de peso.' },
+            { id: 'tra_6', name: 'Automóvel de passeio / Picape leve Flex (Brasil)', unit: 'km', mpt: 24, co2: 0.15, note: 'Por quilômetro rodado (independente da carga), considerando mix gasolina/etanol.' },
+            { id: 'tra_7', name: 'Motocicleta / Motoboy (Entregas rápidas urbanas)', unit: 'km', mpt: 11, co2: 0.07, note: 'Por quilômetro rodado em entregas urbanas de pequenas encomendas.' }
+          ],
+          'Ferroviário, Aquaviário & Importação': [
+            { id: 'tra_8', name: 'Importação Marítima — Navio Porta-Contêineres', unit: 'tkm', mpt: 1.1, co2: 0.016, note: 'Importação/exportação via portos (ex.: Xangai -> Santos ≈ 20.000 km = 22.000 mPt/t).' },
+            { id: 'tra_9', name: 'Importação Marítima — Navio Graneleiro / Tanque', unit: 'tkm', mpt: 0.8, co2: 0.009, note: 'Granéis líquidos/sólidos, resinas, combustíveis e minérios.' },
+            { id: 'tra_10', name: 'Cabotagem Marítima (Costa brasileira entre portos)', unit: 'tkm', mpt: 1.1, co2: 0.015, note: 'Transporte costeiro (ex.: Santos, Suape, Manaus, Itajaí).' },
+            { id: 'tra_11', name: 'Navegação Fluvial / Hidrovia (Balsa / Empurrador)', unit: 'tkm', mpt: 5.1, co2: 0.042, note: 'Hidrovias interiores (ex.: Amazonas/Manaus, Tietê-Paraná).' },
+            { id: 'tra_12', name: 'Transporte Ferroviário de Carga (Brasil — tração diesel)', unit: 'tkm', mpt: 5.2, co2: 0.030, note: 'Corredores ferroviários brasileiros (minério, grãos, contêineres).' },
+            { id: 'tra_13', name: 'Importação Aérea — Avião Cargueiro Intercontinental', unit: 'tkm', mpt: 80, co2: 0.65, note: 'ALTÍSSIMO IMPACTO: ~72x maior por km que o navio porta-contêineres!' },
+            { id: 'tra_14', name: 'Importação Aérea — Avião Misto (Passageiros + Carga)', unit: 'tkm', mpt: 72, co2: 0.59, note: 'Transporte no porão de voos internacionais de longo curso.' },
+            { id: 'tra_15', name: 'Transporte Aéreo Nacional / Mercosul', unit: 'tkm', mpt: 120, co2: 1.00, note: 'Voos domésticos de curta/média distância (maior consumo por km na decolagem).' }
+          ]
+        }
+      },
+
+      uso: {
+        label: 'Fase de Uso & Manutenção',
+        icon: '⚡',
+        eduTip: '<strong>Fase de Uso (Matriz Elétrica Brasil):</strong> Para produtos que consomem eletricidade ao longo de vários anos, utilize a <strong>Rede Brasil — Média Anual Padrão (~14 mPt/kWh em Baixa Tensão)</strong>. Você pode usar a calculadora amarela abaixo para converter Watts e horas/dia em <strong>kWh totais da vida útil</strong>. Lembre-se também de incluir consumíveis (filtros, água, pilhas).',
+        subcategories: {
+          'Eletricidade Brasil (Rede SIN & Bandeiras ANEEL)': [
+            { id: 'ele_1', name: 'Rede Brasil — Média Anual Padrão (Baixa Tensão < 1 kV)', unit: 'kWh', mpt: 14, co2: 0.095, note: 'Valor de referência para eletrodomésticos, escritórios e pequenas oficinas ao longo do ano.' },
+            { id: 'ele_2', name: 'Rede Brasil — Alta / Média Tensão Industrial (Grupo A)', unit: 'kWh', mpt: 11.5, co2: 0.075, note: 'Fábricas e grandes consumidores com subestação própria (menores perdas de rede).' },
+            { id: 'ele_3', name: 'Rede Brasil — Bandeira Verde (Reservatórios favoráveis)', unit: 'kWh', mpt: 11, co2: 0.055, note: 'Geração quase 100% renovável (hidrelétrica, eólica, solar e biomassa).' },
+            { id: 'ele_4', name: 'Rede Brasil — Bandeira Amarela (Despacho térmico leve)', unit: 'kWh', mpt: 16, co2: 0.125, note: 'Acionamento inicial de térmicas a gás natural.' },
+            { id: 'ele_5', name: 'Rede Brasil — Bandeira Vermelha Patamar 1', unit: 'kWh', mpt: 21, co2: 0.185, note: 'Maior participação de termelétricas na base.' },
+            { id: 'ele_6', name: 'Rede Brasil — Bandeira Vermelha Patamar 2', unit: 'kWh', mpt: 26, co2: 0.260, note: 'Despacho térmico elevado (patamar próximo à média europeia de 27 mPt/kWh).' },
+            { id: 'ele_7', name: 'Rede Brasil — Bandeira Roxa / Escassez Hídrica (Crise)', unit: 'kWh', mpt: 34, co2: 0.370, note: 'Cenário crítico de seca com despacho máximo de térmicas a óleo/carvão/diesel.' },
+            { id: 'ele_8', name: 'Energia Solar Fotovoltaica — Telhado (Geração Distribuída)', unit: 'kWh', mpt: 6.8, co2: 0.045, note: 'Impacto concentrado na fabricação dos painéis de silício e inversor.' },
+            { id: 'ele_9', name: 'Energia Eólica (Parques eólicos onshore Brasil)', unit: 'kWh', mpt: 5.5, co2: 0.014, note: 'Menor impacto ambiental entre as fontes conectadas ao SIN.' },
+            { id: 'ele_10', name: 'Energia Hidrelétrica (Usinas UHE Brasil)', unit: 'kWh', mpt: 6.5, co2: 0.022, note: 'Impacto concentrado na área alagada (land-use) e concreto da barragem.' },
+            { id: 'ele_11', name: 'Cogeração a Biomassa (Bagaço de cana-de-açúcar)', unit: 'kWh', mpt: 9.0, co2: 0.038, note: 'Carbono biogênico neutro; típico de usinas sucroenergéticas.' },
+            { id: 'ele_12', name: 'Grupo Gerador a Diesel (Emergência / Sistemas Isolados)', unit: 'kWh', mpt: 58, co2: 0.850, note: 'Horário de ponta industrial ou sistemas isolados da Amazônia.' }
+          ],
+          'Consumíveis, Combustíveis & Emissões de Uso': [
+            { id: 'uso_1', name: 'Filtros de papel / Papel descartável consumido no uso', unit: 'kg', mpt: 96, co2: 1.20, note: 'Ex.: filtros de café ou lenços de papel gastos durante toda a vida útil.' },
+            { id: 'uso_2', name: 'Água tratada consumida na operação (Lavar/Cozinhar)', unit: 'kg', mpt: 0.0026, co2: 0.0003, note: '1 litro = 1 kg. Lembre-se de somar a energia elétrica caso a água seja aquecida!' },
+            { id: 'uso_3', name: 'Óleo diesel (Produção + Queima completa em motor)', unit: 'kg', mpt: 310, co2: 3.75, note: 'Inclui refino (~180 mPt) + emissões atmosféricas da combustão (~130 mPt).' },
+            { id: 'uso_4', name: 'Gasolina automotiva (Produção + Queima em motor)', unit: 'kg', mpt: 340, co2: 3.80, note: 'Inclui refino (~210 mPt) + emissões da combustão.' },
+            { id: 'uso_5', name: 'Etanol hidratado Brasil (Produção + Queima renovável)', unit: 'kg', mpt: 125, co2: 0.65, note: 'CO₂ da queima é reabsorvido pela cana-de-açúcar (balanço biogênico).' },
+            { id: 'uso_6', name: 'Gás GLP (Gás de cozinha / Empilhadeira — Produção + Queima)', unit: 'kg', mpt: 295, co2: 3.45, note: 'Botijão P13 contém 13 kg de GLP.' },
+            { id: 'uso_7', name: 'Vazamento atmosférico de Gás Refrigerante R134a', unit: 'kg', mpt: 7300, co2: 1430.0, note: 'ALERTA CRÍTICO: Cada 1 kg vazado equivale a 1.430 kg de CO₂e!', alertType: 'refrigerant' }
+          ]
+        }
+      },
+
+      fim_vida: {
+        label: 'Fim de Vida (PNRS Brasil)',
+        icon: '♻️',
+        eduTip: '<strong>Fim de Vida segundo a PNRS (Lei nº 12.305/2010):</strong> Valores <strong>negativos (-)</strong> representam créditos ambientais por evitar matéria-prima virgem (reciclagem, logística reversa, reuso). <strong>Regra anti-dupla contagem:</strong> Se você já usou material 100% reciclado na entrada (ex.: Aço 100% reciclado), lance aqui apenas o aterro ou uma fração residual para não contar o mesmo crédito duas vezes!',
+        subcategories: {
+          'Destinação Final Adequada (Reciclagem & Reuso)': [
+            { id: 'eol_1', name: 'Aço e Metais Ferrosos — Reciclagem industrial (Sucata limpa)', unit: 'kg', mpt: -70, co2: -1.45, note: 'Crédito líquido (-70 mPt/kg). Cadeia altamente consolidada no Brasil.', alertType: 'eol_credit' },
+            { id: 'eol_2', name: 'Alumínio — Reciclagem industrial (Latinhas, perfis, aparas)', unit: 'kg', mpt: -720, co2: -10.80, note: 'Maior ganho ambiental entre materiais comuns (-720 mPt/kg)!', alertType: 'eol_credit' },
+            { id: 'eol_3', name: 'Cobre / Latão — Reciclagem de sucata metálica', unit: 'kg', mpt: -1150, co2: -3.00, note: 'Altíssima valorização e recuperação no mercado brasileiro.', alertType: 'eol_credit' },
+            { id: 'eol_4', name: 'PEAD / PEBD — Reciclagem mecânica (Polietileno limpo)', unit: 'kg', mpt: -240, co2: -1.28, note: 'Carga de triagem/extrusão (+86) menos resina virgem evitada (-330).', alertType: 'eol_credit' },
+            { id: 'eol_5', name: 'PP (Polipropileno) — Reciclagem mecânica', unit: 'kg', mpt: -210, co2: -1.22, note: 'Tampas, baldes, caixas e peças automotivas limpas.', alertType: 'eol_credit' },
+            { id: 'eol_6', name: 'PET — Reciclagem mecânica (Garrafas e embalagens)', unit: 'kg', mpt: -240, co2: -1.70, note: 'Forte cadeia de reciclagem no Brasil.', alertType: 'eol_credit' },
+            { id: 'eol_7', name: 'PS / ABS — Reciclagem mecânica', unit: 'kg', mpt: -240, co2: -1.60, note: 'Carcaças de eletrônicos e aparas industriais separadas.', alertType: 'eol_credit' },
+            { id: 'eol_8', name: 'PVC — Reciclagem mecânica (Tubos e perfis)', unit: 'kg', mpt: -170, co2: -1.25, note: 'Reciclagem de aparas de construção civil e cabos.', alertType: 'eol_credit' },
+            { id: 'eol_9', name: 'Papelão Ondulado — Reciclagem (Aparas limpas)', unit: 'kg', mpt: -8.3, co2: -0.45, note: 'Alta taxa de coleta via aparistas no comércio/indústria.', alertType: 'eol_credit' },
+            { id: 'eol_10', name: 'Papel Branco / Escritório — Reciclagem', unit: 'kg', mpt: -1.2, co2: -0.35, note: 'Pequeno ganho líquido devido à energia de destintamento.', alertType: 'eol_credit' },
+            { id: 'eol_11', name: 'Vidro — Reciclagem (Beneficiamento de caco)', unit: 'kg', mpt: -15, co2: -0.32, note: 'Reduz o consumo energético dos fornos vidreiros.', alertType: 'eol_credit' },
+            { id: 'eol_12', name: 'Compostagem — Resíduos orgânicos / Madeira não tratada', unit: 'kg', mpt: -1.5, co2: -0.10, note: 'Evita geração de metano em aterros e gera composto orgânico.', alertType: 'eol_credit' },
+            { id: 'eol_13', name: 'Aproveitamento Energético — Coprocessamento em cimenteiras (CDR)', unit: 'kg', mpt: -18, co2: 1.10, note: 'Plásticos não recicláveis e borrachas substituindo coque de petróleo em fornos de clínquer.' }
+          ],
+          'Logística Reversa Obrigatória & Coleta Seletiva Brasil': [
+            { id: 'eol_14', name: 'Logística Reversa: Eletroeletrônicos (REEE — Mix metais/plásticos/PCI)', unit: 'kg', mpt: -180, co2: -1.70, note: 'Desmanche e recuperação de cobre, aço, alumínio e metais preciosos das placas.', alertType: 'eol_credit' },
+            { id: 'eol_15', name: 'Logística Reversa: Baterias Chumbo-Ácido (Automotivas/Estacionárias)', unit: 'kg', mpt: -420, co2: -1.02, note: 'Caso referência no Brasil (>95% de retorno e recuperação do chumbo).', alertType: 'eol_credit' },
+            { id: 'eol_16', name: 'Logística Reversa: Pneus Inservíveis (Recipanian / Coprocessamento)', unit: 'kg', mpt: -35, co2: 0.65, note: 'Trituração para asfalto-borracha, artefatos e coprocessamento.', alertType: 'eol_credit' },
+            { id: 'eol_17', name: 'Logística Reversa: Óleo Lubrificante Usado (OLUC — Rerrefino ANP)', unit: 'kg', mpt: -145, co2: -0.78, note: 'Regenera óleo básico mineral evitando refino de petróleo virgem.', alertType: 'eol_credit' },
+            { id: 'eol_18', name: 'Logística Reversa: Lâmpadas Fluorescentes / Vapor de Mercúrio', unit: 'kg', mpt: 12, co2: 0.22, note: 'Custo ambiental do processo de descontaminação segura do mercúrio tóxico.' },
+            { id: 'eol_19', name: 'Coleta Seletiva Municipal Brasil (Cenário real: ~15% reciclado + 85% aterro)', unit: 'kg', mpt: -5.0, co2: -0.05, note: 'Reflete a eficiência média real da coleta seletiva urbana no Brasil (menor que a média europeia).' }
+          ],
+          'Disposição Final Adequada (Aterro Sanitário) & Risco Lixão': [
+            { id: 'eol_20', name: 'Aterro Sanitário — Plásticos em geral (PE, PP, PET, PS, ABS)', unit: 'kg', mpt: 3.6, co2: 0.035, note: 'Quase inerte no aterro; impacto concentrado na ocupação do solo (land-use).' },
+            { id: 'eol_21', name: 'Aterro Sanitário — Metais (Aço / Alumínio) e Vidro / Inertes', unit: 'kg', mpt: 1.4, co2: 0.015, note: 'Quimicamente inertes em aterros licenciados, mas perde-se todo o potencial de reciclagem.' },
+            { id: 'eol_22', name: 'Aterro Sanitário — Papel / Papelão / Madeira / Orgânicos', unit: 'kg', mpt: 6.5, co2: 0.85, note: 'Decomposição anaeróbia gera gás metano (CH₄) quando não há captura total de biogás.' },
+            { id: 'eol_23', name: 'Aterro Industrial Classe I — Resíduos Perigosos (Tintas, solventes, pilhas)', unit: 'kg', mpt: 28, co2: 0.25, note: 'Aterro com dupla impermeabilização e tratamento de efluentes.' },
+            { id: 'eol_24', name: 'Aterro Sanitário por Volume — Cargas leves não compactadas', unit: 'm³', mpt: 140, co2: 1.50, note: 'Considera aterro com 10 m de altura.' },
+            { id: 'eol_25', name: 'ALERTA BRASIL: Descarte Irregular / Lixão a Céu Aberto', unit: 'kg', mpt: 45, co2: 1.35, note: 'Contaminação direta do solo e lençol freático por chorume/metais pesados e emissão livre de metano.' }
+          ]
+        }
+      }
+    };
+
+    /**
+     * EDUCATIONAL MODAL CONTENT DICTIONARY
+     */
+    const HELP_TOPICS = {
+      sobre: {
+        icon: '🌱',
+        title: 'Sobre o EcoProj 99 — IFSul Campus Sapucaia do Sul',
+        html: `
+          <p>O <strong>EcoProj 99</strong> foi desenvolvido especialmente para os estudantes da disciplina de <strong>Fundamentos de Projetos</strong> do <strong>IFSul — Campus Sapucaia do Sul</strong>.</p>
+          <p>Ele implementa a metodologia <em>Eco-indicator 99</em> (um dos métodos de Avaliação de Ciclo de Vida mais consagrados no design industrial e engenharia de produto), com todos os fatores calibrados para o <strong>cenário brasileiro</strong> (matriz elétrica SIN com bandeiras da ANEEL, logística nacional/importação e Política Nacional de Resíduos Sólidos — PNRS).</p>
+          <div class="p-3 rounded-xl bg-ifgreen-50 border border-ifgreen-200 text-xs text-ifgreen-900">
+            <strong>Dica de uso:</strong> Utilize o <strong>Modo Educativo</strong> enquanto estiver aprendendo os conceitos e mude para o <strong>Modo Direto</strong> quando quiser agilidade no preenchimento.
+          </div>
+        `
+      },
+      unidade_funcional: {
+        icon: '🎯',
+        title: 'O que é Unidade Funcional e por que ela é obrigatória?',
+        html: `
+          <p>Na Avaliação de Ciclo de Vida (ISO 14040/14044), não faz sentido comparar dois produtos diferentes apenas por "1 kg de produto". O correto é comparar pela <strong>função entregue ao usuário</strong>.</p>
+          <p><strong>Como escrever uma boa Unidade Funcional:</strong></p>
+          <ul class="list-disc pl-5 space-y-1 text-xs">
+            <li><strong>O quê?</strong> Qual serviço o produto realiza (ex.: secar mãos, iluminar uma mesa, bombear água).</li>
+            <li><strong>Quanto?</strong> Qual a intensidade de uso (ex.: 4 horas por dia, 2 ciclos por dia).</li>
+            <li><strong>Por quanto tempo?</strong> Vida útil esperada em anos (ex.: 5 anos).</li>
+          </ul>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+            <strong>Exemplo prático:</strong> Se um secador elétrico dura 5 anos e substitui 20.000 folhas de papel toalha nesse período, a Unidade Funcional é <em>"Secar as mãos 10.000 vezes ao longo de 5 anos"</em>.
+          </div>
+        `
+      },
+      etapas: {
+        icon: '🧭',
+        title: 'As 6 Etapas da Calculadora ACV',
+        html: `
+          <ul class="space-y-2 text-xs">
+            <li><strong>1. Materiais & COTS:</strong> Matérias-primas brutas (em kg) e componentes comprados prontos (motores, placas eletrônicas, rolamentos em unidades).</li>
+            <li><strong>2. Processos Fab.:</strong> Energia e insumos para transformar os materiais (injeção, usinagem, impressão 3D, solda, galvanização).</li>
+            <li><strong>3. Embalagem:</strong> Caixas de papelão, plásticos de proteção, vidros e paletes usados para proteger e unitizar o produto.</li>
+            <li><strong>4. Transporte:</strong> Deslocamento de insumos importados (navio/avião) e distribuição nacional até o cliente (caminhões/utilitários) em <strong>tkm</strong>.</li>
+            <li><strong>5. Uso & Energia:</strong> Eletricidade (matriz Brasil) e consumíveis (filtros, água, combustíveis) gastos durante toda a vida útil.</li>
+            <li><strong>6. Fim de Vida PNRS:</strong> Destino após o descarte: reciclagem, logística reversa (créditos negativos) ou aterro sanitário.</li>
+          </ul>
+        `
+      },
+      machining: {
+        icon: '⚠️',
+        title: 'Alerta de Engenharia: Usinagem e Perda de Cavaco',
+        html: `
+          <p>Você selecionou um processo de <strong>Usinagem</strong>!</p>
+          <p>O indicador de usinagem (<strong>800 mPt/dm³</strong> para metais) contabiliza <strong>apenas a eletricidade e fluidos da máquina ferramenta</strong> para remover o material.</p>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+            <strong>Não esqueça:</strong> Na etapa <em>Materiais</em>, você deve lançar o <strong>peso bruto do tarugo/bloco inicial</strong> (antes de usinar), e não apenas o peso final da peça pronta! Se quiser, lance também o cavaco gerado como sucata reciclável na etapa de Fim de Vida.
+          </div>
+        `
+      },
+      print3d: {
+        icon: '🖨️',
+        title: 'Alerta de Engenharia: Impressão 3D e Suportes',
+        html: `
+          <p>Você selecionou um processo de <strong>Manufatura Aditiva (Impressão 3D)</strong>!</p>
+          <p>Como a impressão 3D leva horas por quilo impresso, seu consumo energético por kg é maior que o da moldagem por injeção industrial (embora dispense moldes metálicos pesados para pequenos lotes).</p>
+          <div class="p-3 rounded-xl bg-ifgreen-50 border border-ifgreen-200 text-xs text-ifgreen-950">
+            <strong>Regra prática:</strong> Lembre-se de somar entre <strong>+10% e +25% de massa extra</strong> na matéria-prima (filamento ou resina) para contabilizar os <strong>suportes descartados</strong> e a <em>skirt/brim</em>.
+          </div>
+        `
+      },
+      recycled_input: {
+        icon: '♻️',
+        title: 'Regra Anti-Dupla Contagem (Material 100% Reciclado)',
+        html: `
+          <p>Você selecionou um material com conteúdo <strong>100% reciclado na entrada</strong>!</p>
+          <p>Isso reduz drasticamente o impacto de fabricação (por exemplo, o alumínio cai de 780 para 60 mPt/kg).</p>
+          <div class="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-950">
+            <strong>Cuidado metodológico:</strong> Para evitar <em>dupla contagem</em> do benefício ambiental, <strong>não aplique novamente o crédito negativo completo</strong> de reciclagem na aba <em>Fim de Vida PNRS</em> para esta mesma massa, pois o crédito da reciclagem já foi contabilizado aqui na entrada!
+          </div>
+        `
+      },
+      eol_credit: {
+        icon: '📉',
+        title: 'Por que este valor de Fim de Vida é NEGATIVO (-)?',
+        html: `
+          <p>Na metodologia <em>Eco-indicator 99</em>, aplica-se a <strong>Regra de Substituição</strong>:</p>
+          <p>Quando 1 kg de alumínio, aço ou plástico é encaminhado para reciclagem ou logística reversa, o sistema calcula o impacto do processo de reciclagem e <strong>subtrai o impacto da extração do material virgem que deixou de ser produzido</strong>.</p>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950">
+            <strong>Cenário realista Brasil:</strong> Dificilmente 100% das unidades vendidas serão recicladas. Você pode dividir a massa do componente proporcionalmente — por exemplo, <strong>40% reciclado</strong> (valor negativo) e <strong>60% aterro sanitário</strong> (valor positivo).
+          </div>
+        `
+      },
+      refrigerant: {
+        icon: '🌡️',
+        title: 'Atenção Crítica: Gases Refrigerantes (Efeito Estufa)',
+        html: `
+          <p>Gases fluorados como <strong>R134a</strong> e <strong>R410A</strong> possuem baixíssimo impacto na fabricação dentro da fábrica (150 a 170 mPt/kg), mas têm um <strong>Potencial de Aquecimento Global (GWP) gigantesco</strong> se vazarem para a atmosfera (<strong>7.300 a 9.500 mPt/kg</strong>!).</p>
+          <p>Sempre que projetar sistemas de refrigeração ou ar-condicionado, avalie a migração para fluidos naturais como <strong>R600a (isobutano)</strong> ou <strong>R290 (propano)</strong>, cujo impacto de vazamento é quase zero (~15 mPt/kg).</p>
+        `
+      },
+      pareto: {
+        icon: '📊',
+        title: 'Como usar a Análise de Pareto (Top 5 Hotspots)',
+        html: `
+          <p>Na engenharia de produto, a <strong>Regra de Pareto (80/20)</strong> quase sempre se confirma na ACV: cerca de 20% dos componentes ou etapas concentram mais de 80% do dano ambiental total.</p>
+          <p>Não perca tempo tentando otimizar parafusos ou dobras de chapa que somam menos de 1% do total. Ataque primeiro os <strong>2 primeiros itens do gráfico Top 5</strong>!</p>
+        `
+      },
+      significancia: {
+        icon: '⚖️',
+        title: 'Regra de Significância do Eco-indicator 99',
+        html: `
+          <p>Todo modelo de Avaliação de Ciclo de Vida possui incertezas inerentes às cadeias produtivas globais e regionais. Por isso, o manual original estabelece duas regras para interpretar comparações entre o <strong>Projeto A</strong> e o <strong>Projeto B</strong>:</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-xs">
+            <li><strong>Materiais semelhantes (mesma cadeia):</strong> Se você trocou apenas o peso de uma peça ou trocou PP por PEAD, uma redução de <strong>10% a 50%</strong> nos milipontos já é suficiente para afirmar que a alternativa B é superior.</li>
+            <li><strong>Materiais de naturezas distintas:</strong> Se você comparou plástico contra aço ou madeira, a diferença total precisa ser <strong>maior que 100% (o dobro)</strong> para haver segurança técnica na decisão.</li>
+          </ul>
+        `
+      }
+    };
+
+    /**
+     * APPLICATION STATE
+     */
+    let appMode = 'edu'; // 'edu' | 'direct'
+    let currentStage = 'materiais';
+    let inventory = [];
+    let baselineProject = null;
+    let shownAlertsInSession = new Set();
+
+    /**
+     * INITIALIZATION
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      selectStage('materiais');
+      renderAll();
+    });
+
+    /**
+     * TOGGLE EDUCATIONAL VS DIRECT MODE
+     */
+    function setAppMode(mode) {
+      appMode = mode;
+      const btnEdu = document.getElementById('btn-mode-edu');
+      const btnDirect = document.getElementById('btn-mode-direct');
+      const eduElements = document.querySelectorAll('.edu-only');
+
+      if (mode === 'edu') {
+        btnEdu.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-ifgreen-900 shadow-sm';
+        btnDirect.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-emerald-100 hover:text-white';
+        eduElements.forEach(el => el.classList.remove('hidden'));
+        showToast('🎓', 'Modo Educativo ativado: dicas e alertas guiados visíveis.');
+      } else {
+        btnDirect.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-ifgreen-900 shadow-sm';
+        btnEdu.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-emerald-100 hover:text-white';
+        eduElements.forEach(el => el.classList.add('hidden'));
+        showToast('⚡', 'Modo Direto ativado: interface limpa para lançamento rápido.');
+      }
+    }
+
+    /**
+     * NAVIGATION TABS
+     */
+    function switchTab(tabName) {
+      const tabs = ['manual', 'calc', 'results'];
+      tabs.forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+          nav.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-white text-ifgreen-900 shadow-sm';
+        } else {
+          sec.classList.add('hidden');
+          nav.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 text-emerald-100 hover:bg-white/10';
+        }
+      });
+
+      if (tabName === 'results') {
+        renderResultsAndCharts();
+      }
+    }
+
+    /**
+     * STAGE SELECTION & DROPDOWN POPULATION
+     */
+    function selectStage(stageKey) {
+      currentStage = stageKey;
+      const stageData = ECO_DATABASE[stageKey];
+
+      // Update stage pills visual state
+      document.querySelectorAll('.stage-pill').forEach(btn => {
+        if (btn.dataset.stage === stageKey) {
+          btn.className = 'stage-pill px-2.5 py-2 rounded-xl text-xs font-bold border text-left transition bg-ifgreen-700 text-white border-ifgreen-700 shadow-xs';
+        } else {
+          btn.className = 'stage-pill px-2.5 py-2 rounded-xl text-xs font-bold border text-left transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        }
+      });
+
+      // Update educational tip box
+      document.getElementById('stage-edu-tip').innerHTML = stageData.eduTip;
+
+      // Show/hide auxiliary calculators
+      document.getElementById('aux-calc-transport').classList.toggle('hidden', stageKey !== 'transporte');
+      document.getElementById('aux-calc-energy').classList.toggle('hidden', stageKey !== 'uso');
+
+      // Populate subcategories
+      const subcatSelect = document.getElementById('subcat-select');
+      subcatSelect.innerHTML = '<option value="ALL">Todas as subcategorias</option>';
+      Object.keys(stageData.subcategories).forEach(sub => {
+        const opt = document.createElement('option');
+        opt.value = sub;
+        opt.textContent = sub;
+        subcatSelect.appendChild(opt);
+      });
+
+      document.getElementById('item-search').value = '';
+      filterItemsDropdown();
+    }
+
+    function filterItemsDropdown() {
+      const stageData = ECO_DATABASE[currentStage];
+      const selectedSub = document.getElementById('subcat-select').value;
+      const searchQuery = document.getElementById('item-search').value.trim().toLowerCase();
+      const itemSelect = document.getElementById('item-select');
+
+      itemSelect.innerHTML = '';
+      let matchCount = 0;
+
+      Object.entries(stageData.subcategories).forEach(([subName, items]) => {
+        if (selectedSub !== 'ALL' && selectedSub !== subName) return;
+
+        const filtered = items.filter(it =>
+          it.name.toLowerCase().includes(searchQuery) ||
+          it.note.toLowerCase().includes(searchQuery) ||
+          subName.toLowerCase().includes(searchQuery)
+        );
+
+        if (filtered.length > 0) {
+          const optgroup = document.createElement('optgroup');
+          optgroup.label = subName;
+          filtered.forEach(item => {
+            const opt = document.createElement('option');
+            opt.value = item.id;
+            opt.textContent = `${item.name} (${formatNumber(item.mpt)} mPt/${item.unit})`;
+            optgroup.appendChild(opt);
+            matchCount++;
+          });
+          itemSelect.appendChild(optgroup);
+        }
+      });
+
+      if (matchCount === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Nenhum item encontrado para essa busca';
+        itemSelect.appendChild(opt);
+      }
+
+      onItemSelected();
+    }
+
+    function findItemById(itemId) {
+      for (const [stageKey, stageObj] of Object.entries(ECO_DATABASE)) {
+        for (const [subName, items] of Object.entries(stageObj.subcategories)) {
+          const found = items.find(i => i.id === itemId);
+          if (found) return { ...found, stageKey, stageLabel: stageObj.label, subName };
+        }
+      }
+      return null;
+    }
+
+    function onItemSelected() {
+      const itemId = document.getElementById('item-select').value;
+      const infoBox = document.getElementById('selected-item-info');
+      const unitLabel = document.getElementById('qty-unit-label');
+
+      const item = findItemById(itemId);
+      if (!item) {
+        infoBox.innerHTML = '<span class="text-slate-500">Selecione um item válido na lista acima.</span>';
+        unitLabel.textContent = 'unid.';
+        return;
+      }
+
+      unitLabel.textContent = item.unit;
+
+      const mptSignClass = item.mpt < 0 ? 'text-emerald-700 font-extrabold' : 'text-ifgreen-900 font-extrabold';
+      infoBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-bold text-slate-900">${item.name}</span>
+          <span class="px-2 py-0.5 rounded-md bg-white border border-ifgreen-200 text-[11px] ${mptSignClass}">
+            ${formatNumber(item.mpt)} mPt / ${item.unit} &nbsp;|&nbsp; ${formatNumber(item.co2, 2)} kg CO₂e / ${item.unit}
+          </span>
+        </div>
+        <p class="text-slate-700 leading-relaxed pt-1">${item.note}</p>
+      `;
+
+      // Trigger pedagogical alert popup once per session in Edu Mode if item has critical alertType
+      if (appMode === 'edu' && item.alertType && !shownAlertsInSession.has(item.alertType)) {
+        shownAlertsInSession.add(item.alertType);
+        openHelpModal(item.alertType);
+      }
+    }
+
+    /**
+     * AUXILIARY CALCULATORS (tkm and kWh)
+     */
+    function calcAuxTransport() {
+      const kg = parseFloat(document.getElementById('aux-trans-kg').value) || 0;
+      const km = parseFloat(document.getElementById('aux-trans-km').value) || 0;
+      if (kg > 0 && km > 0) {
+        const tkm = (kg / 1000) * km;
+        document.getElementById('item-qty').value = Number(tkm.toFixed(4));
+      }
+    }
+
+    function calcAuxEnergy() {
+      const w = parseFloat(document.getElementById('aux-en-w').value) || 0;
+      const hd = parseFloat(document.getElementById('aux-en-hd').value) || 0;
+      const da = parseFloat(document.getElementById('aux-en-da').value) || 365;
+      const years = parseFloat(document.getElementById('project-lifespan').value) || 1;
+      if (w > 0 && hd > 0) {
+        const kwh = (w * hd * da * years) / 1000;
+        document.getElementById('item-qty').value = Number(kwh.toFixed(2));
+      }
+    }
+
+    /**
+     * ADD / REMOVE INVENTORY ITEMS
+     */
+    function addInventoryItem() {
+      const itemId = document.getElementById('item-select').value;
+      const qtyRaw = document.getElementById('item-qty').value.replace(',', '.');
+      const qty = parseFloat(qtyRaw);
+      const customNote = document.getElementById('item-note').value.trim();
+
+      if (!itemId) {
+        showToast('⚠️', 'Selecione um item válido na lista.');
+        return;
+      }
+      if (isNaN(qty) || qty <= 0) {
+        showToast('⚠️', 'Informe uma quantidade maior que zero.');
+        document.getElementById('item-qty').focus();
+        return;
+      }
+
+      const item = findItemById(itemId);
+      const entry = {
+        uid: Date.now() + Math.random(),
+        stageKey: item.stageKey,
+        stageLabel: item.stageLabel,
+        itemId: item.id,
+        name: item.name,
+        customNote,
+        qty,
+        unit: item.unit,
+        factorMpt: item.mpt,
+        factorCo2: item.co2,
+        totalMpt: qty * item.mpt,
+        totalCo2: qty * item.co2,
+        note: item.note
+      };
+
+      inventory.push(entry);
+      document.getElementById('item-qty').value = '';
+      document.getElementById('item-note').value = '';
+
+      renderAll();
+      showToast('✅', `Adicionado: ${item.name}`);
+    }
+
+    function removeInventoryItem(uid) {
+      inventory = inventory.filter(i => i.uid !== uid);
+      renderAll();
+    }
+
+    function confirmClearAll() {
+      if (inventory.length === 0) return;
+      inventory = [];
+      document.getElementById('project-name').value = '';
+      document.getElementById('project-group').value = '';
+      document.getElementById('project-fu').value = '';
+      document.getElementById('report-conclusion').value = '';
+      renderAll();
+      showToast('🗑️', 'Inventário limpo.');
+    }
+
+    /**
+     * LOAD SOLVED EXAMPLE: DOMESTIC COFFEE MAKER (Adapted from Eco-indicator 99 Manual to Brazil)
+     */
+    function loadCoffeeMakerExample() {
+      document.getElementById('project-name').value = 'Cafeteira Elétrica Doméstica (Exemplo Resolvido)';
+      document.getElementById('project-group').value = 'Exemplo Didático — Fundamentos de Projetos (IFSul)';
+      document.getElementById('project-lifespan').value = '5';
+      document.getElementById('project-fu').value = 'Preparar 2 garrafas de café por dia (1 L/dia) durante 5 anos (3.650 ciclos)';
+      document.getElementById('report-conclusion').value =
+        'Análise do Exemplo Resolvido (Cafeteira Elétrica no Brasil): Mesmo com a matriz elétrica brasileira predominantemente renovável (14 mPt/kWh), a Fase de Uso concentra a maior parcela do impacto ambiental devido ao aquecimento diário da água e manutenção da chapa aquecida ao longo de 5 anos (375 kWh) somados aos 3.650 filtros de papel descartáveis. Na etapa de fabricação, o destaque negativo fica para a placa aquecedora de alumínio primário (780 mPt/kg) e o cabo elétrico de cobre. Recomendações de Ecodesign: (1) substituir a jarra de vidro com chapa aquecedora contínua por garrafa térmica inox/plástica, reduzindo o consumo elétrico em ~40%; (2) utilizar alumínio secundário/reciclado na resistência; e (3) adotar filtro permanente reutilizável de malha inox/nylon.';
+
+      const exampleRaw = [
+        { itemId: 'pol_1', qty: 1.0, customNote: 'Corpo e reservatório em Polipropileno (PP)' },
+        { itemId: 'ppol_1', qty: 1.0, customNote: 'Moldagem por injeção da carcaça' },
+        { itemId: 'nfer_1', qty: 0.3, customNote: 'Placa aquecedora em Alumínio primário' },
+        { itemId: 'pmet_3', qty: 0.3, customNote: 'Extrusão / conformação da placa de alumínio' },
+        { itemId: 'con_4', qty: 0.4, customNote: 'Jarra de vidro transparente' },
+        { itemId: 'fer_1', qty: 0.1, customNote: 'Suporte interno e parafusos em aço carbono' },
+        { itemId: 'cots_22', qty: 1.0, customNote: 'Cabo de força flexível com plugue (1,5 m)' },
+        { itemId: 'emb_1', qty: 0.5, customNote: 'Caixa de papelão ondulado pardo' },
+        { itemId: 'emb_8', qty: 0.1, customNote: 'Calços de proteção interna em EPS (Isopor)' },
+        { itemId: 'tra_1', qty: 2.3, customNote: 'Distribuição rodoviária (2,3 kg bruto × 1.000 km = 2,3 tkm)' },
+        { itemId: 'ele_1', qty: 375, customNote: 'Consumo elétrico em 5 anos (3.650 ciclos — Rede Brasil BT)' },
+        { itemId: 'uso_1', qty: 7.3, customNote: '3.650 filtros de papel descartáveis (2 g cada)' },
+        { itemId: 'eol_2', qty: 0.25, customNote: 'Reciclagem do alumínio (83% recuperado via sucata)' },
+        { itemId: 'eol_20', qty: 1.1, customNote: 'Plásticos (PP + EPS) enviados ao aterro sanitário' },
+        { itemId: 'eol_21', qty: 0.45, customNote: 'Vidro da jarra + aço residual em aterro sanitário' }
+      ];
+
+      inventory = exampleRaw.map((entry, idx) => {
+        const item = findItemById(entry.itemId);
+        return {
+          uid: Date.now() + idx,
+          stageKey: item.stageKey,
+          stageLabel: item.stageLabel,
+          itemId: item.id,
+          name: item.name,
+          customNote: entry.customNote,
+          qty: entry.qty,
+          unit: item.unit,
+          factorMpt: item.mpt,
+          factorCo2: item.co2,
+          totalMpt: entry.qty * item.mpt,
+          totalCo2: entry.qty * item.co2,
+          note: item.note
+        };
+      });
+
+      renderAll();
+      showToast('☕', 'Exemplo Resolvido (Cafeteira Elétrica) carregado com sucesso!');
+    }
+
+    /**
+     * RENDER ALL VIEWS
+     */
+    function renderAll() {
+      const totals = calculateTotals();
+
+      // Update Ribbon
+      document.getElementById('ribbon-mpt').textContent = `${formatNumber(totals.totalMpt)} mPt`;
+      document.getElementById('ribbon-co2').textContent = `${formatNumber(totals.totalCo2, 2)} kg CO₂e`;
+      document.getElementById('ribbon-eol').textContent = `${formatNumber(totals.byStage.fim_vida.mpt)} mPt`;
+      document.getElementById('badge-items-count').textContent = inventory.length;
+
+      // Render Inventory Table
+      const emptyBox = document.getElementById('inventory-empty');
+      const tableWrap = document.getElementById('inventory-table-wrap');
+      const tbody = document.getElementById('inventory-tbody');
+
+      if (inventory.length === 0) {
+        emptyBox.classList.remove('hidden');
+        tableWrap.classList.add('hidden');
+      } else {
+        emptyBox.classList.add('hidden');
+        tableWrap.classList.remove('hidden');
+        tbody.innerHTML = '';
+
+        inventory.forEach(row => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50 transition';
+          const mptColor = row.totalMpt < 0 ? 'text-emerald-700 font-bold' : 'text-slate-900 font-bold';
+          tr.innerHTML = `
+            <td class="py-2.5 px-3 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold text-[11px]">
+                ${ECO_DATABASE[row.stageKey].icon} ${row.stageLabel.split(' ')[0]}
+              </span>
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="font-semibold text-slate-800">${row.name}</div>
+              ${row.customNote ? `<div class="text-[11px] text-ifgreen-700 font-medium">↳ ${row.customNote}</div>` : ''}
+            </td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap font-medium text-slate-700">
+              ${formatNumber(row.qty, 3)} <span class="text-slate-400">${row.unit}</span>
+            </td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap text-slate-500">
+              ${formatNumber(row.factorMpt)}
+            </td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap ${mptColor}">
+              ${formatNumber(row.totalMpt)} mPt
+            </td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap text-slate-600">
+              ${formatNumber(row.totalCo2, 2)}
+            </td>
+            <td class="py-2.5 px-2 text-center whitespace-nowrap no-print">
+              <button type="button" onclick="showItemNoteModal('${row.itemId}')" title="Ver detalhes técnicos"
+                class="edu-only inline-flex items-center justify-center w-6 h-6 rounded-lg bg-ifgreen-50 hover:bg-ifgreen-100 text-ifgreen-800 font-bold text-xs mr-1">
+                ?
+              </button>
+              <button type="button" onclick="removeInventoryItem(${row.uid})" title="Remover item"
+                class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-red-50 hover:bg-red-100 text-ifred-600 font-bold text-xs">
+                &times;
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById('tfoot-mpt').textContent = `${formatNumber(totals.totalMpt)} mPt`;
+        document.getElementById('tfoot-co2').textContent = `${formatNumber(totals.totalCo2, 2)} kg`;
+      }
+
+      // Render Stage Mini Cards
+      const stageGrid = document.getElementById('stage-cards-grid');
+      stageGrid.innerHTML = '';
+      Object.entries(ECO_DATABASE).forEach(([key, stageObj]) => {
+        const st = totals.byStage[key];
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs';
+        const valColor = st.mpt < 0 ? 'text-emerald-600' : 'text-slate-900';
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+            <span>${stageObj.icon} ${stageObj.label.split(' ')[0]}</span>
+            <span class="text-[11px] text-slate-400">${st.count} it.</span>
+          </div>
+          <div class="text-base font-extrabold ${valColor} mt-1">${formatNumber(st.mpt)} mPt</div>
+          <div class="text-[11px] text-slate-500">${formatNumber(st.co2, 2)} kg CO₂e</div>
+        `;
+        stageGrid.appendChild(card);
+      });
+
+      // Keep mode visibility synced
+      if (appMode === 'direct') {
+        document.querySelectorAll('.edu-only').forEach(el => el.classList.add('hidden'));
+      }
+
+      renderResultsAndCharts();
+    }
+
+    function calculateTotals() {
+      const byStage = {};
+      Object.keys(ECO_DATABASE).forEach(k => {
+        byStage[k] = { mpt: 0, co2: 0, count: 0 };
+      });
+
+      let totalMpt = 0;
+      let totalCo2 = 0;
+
+      inventory.forEach(item => {
+        totalMpt += item.totalMpt;
+        totalCo2 += item.totalCo2;
+        if (byStage[item.stageKey]) {
+          byStage[item.stageKey].mpt += item.totalMpt;
+          byStage[item.stageKey].co2 += item.totalCo2;
+          byStage[item.stageKey].count += 1;
+        }
+      });
+
+      return { totalMpt, totalCo2, byStage };
+    }
+
+    /**
+     * RENDER RESULTS, CHARTS & COMPARATOR
+     */
+    function renderResultsAndCharts() {
+      const totals = calculateTotals();
+
+      // KPIs
+      document.getElementById('kpi-total-mpt').textContent = `${formatNumber(totals.totalMpt)} mPt`;
+      document.getElementById('kpi-total-co2').textContent = `${formatNumber(totals.totalCo2, 2)} kg`;
+      document.getElementById('kpi-eol-credit').textContent = `${formatNumber(totals.byStage.fim_vida.mpt)} mPt`;
+
+      // Hotspot Stage
+      let maxStageKey = null;
+      let maxStageMpt = 0;
+      let positiveSum = 0;
+      Object.entries(totals.byStage).forEach(([k, val]) => {
+        if (val.mpt > 0) positiveSum += val.mpt;
+        if (val.mpt > maxStageMpt) {
+          maxStageMpt = val.mpt;
+          maxStageKey = k;
+        }
+      });
+
+      if (maxStageKey && maxStageMpt > 0) {
+        const share = positiveSum > 0 ? (maxStageMpt / positiveSum) * 100 : 100;
+        document.getElementById('kpi-hotspot-stage').textContent = `${ECO_DATABASE[maxStageKey].icon} ${ECO_DATABASE[maxStageKey].label}`;
+        document.getElementById('kpi-hotspot-share').textContent = `${formatNumber(maxStageMpt)} mPt (${share.toFixed(1)}% da carga bruta)`;
+      } else {
+        document.getElementById('kpi-hotspot-stage').textContent = '—';
+        document.getElementById('kpi-hotspot-share').textContent = 'Nenhuma carga positiva lançada';
+      }
+
+      // Stage Breakdown Horizontal Bars
+      const stageChart = document.getElementById('chart-stages-container');
+      stageChart.innerHTML = '';
+      const maxAbsStage = Math.max(...Object.values(totals.byStage).map(v => Math.abs(v.mpt)), 1);
+
+      Object.entries(ECO_DATABASE).forEach(([k, stageObj]) => {
+        const val = totals.byStage[k].mpt;
+        const pctWidth = Math.min(100, (Math.abs(val) / maxAbsStage) * 100);
+        const sharePct = positiveSum > 0 && val > 0 ? ` (${((val / positiveSum) * 100).toFixed(1)}%)` : '';
+        const barColor = val < 0 ? 'bg-emerald-500' : 'bg-ifgreen-700';
+        const textColor = val < 0 ? 'text-emerald-700' : 'text-slate-800';
+
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="font-bold text-slate-700">${stageObj.icon} ${stageObj.label}</span>
+            <span class="font-extrabold ${textColor}">${formatNumber(val)} mPt${sharePct}</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+            <div class="${barColor} h-3 rounded-full transition-all duration-300" style="width: ${pctWidth}%"></div>
+          </div>
+        `;
+        stageChart.appendChild(row);
+      });
+
+      // Top 5 Hotspots Pareto
+      const top5Container = document.getElementById('chart-top5-container');
+      const positiveItems = [...inventory].filter(i => i.totalMpt > 0).sort((a, b) => b.totalMpt - a.totalMpt).slice(0, 5);
+
+      if (positiveItems.length === 0) {
+        top5Container.innerHTML = '<div class="py-10 text-center text-xs text-slate-400">Adicione itens ao inventário para visualizar os 5 maiores impactos.</div>';
+      } else {
+        top5Container.innerHTML = '';
+        const maxTop = positiveItems[0].totalMpt || 1;
+        positiveItems.forEach((item, index) => {
+          const share = positiveSum > 0 ? (item.totalMpt / positiveSum) * 100 : 0;
+          const barW = (item.totalMpt / maxTop) * 100;
+          const div = document.createElement('div');
+          div.className = 'p-2.5 rounded-xl bg-slate-50 border border-slate-200/80';
+          div.innerHTML = `
+            <div class="flex items-center justify-between gap-2 text-xs mb-1">
+              <span class="font-bold text-slate-800 truncate">
+                <span class="inline-block w-5 text-ifred-600">#${index + 1}</span> ${item.customNote || item.name}
+              </span>
+              <span class="font-extrabold text-slate-900 whitespace-nowrap">${formatNumber(item.totalMpt)} mPt (${share.toFixed(1)}%)</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+              <div class="bg-ifred-600 h-2 rounded-full" style="width: ${barW}%"></div>
+            </div>
+          `;
+          top5Container.appendChild(div);
+        });
+      }
+
+      renderComparator(totals);
+    }
+
+    /**
+     * ECODESIGN COMPARATOR LOGIC
+     */
+    function saveBaselineProject() {
+      if (inventory.length === 0) {
+        showToast('⚠️', 'Adicione itens antes de salvar uma Linha de Base.');
+        return;
+      }
+      const totals = calculateTotals();
+      baselineProject = {
+        name: document.getElementById('project-name').value.trim() || 'Projeto Base (Versão A)',
+        totalMpt: totals.totalMpt,
+        totalCo2: totals.totalCo2
+      };
+      renderComparator(totals);
+      showToast('📌', 'Projeto A (Linha de Base) capturado! Agora altere itens para testar melhorias.');
+    }
+
+    function clearBaselineProject() {
+      baselineProject = null;
+      renderComparator(calculateTotals());
+    }
+
+    function renderComparator(currentTotals) {
+      const emptyEl = document.getElementById('comparator-empty');
+      const activeEl = document.getElementById('comparator-active');
+      const clearBtn = document.getElementById('btn-clear-baseline');
+
+      if (!baselineProject) {
+        emptyEl.classList.remove('hidden');
+        activeEl.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      activeEl.classList.remove('hidden');
+      clearBtn.classList.remove('hidden');
+
+      document.getElementById('comp-a-name').textContent = baselineProject.name;
+      document.getElementById('comp-a-mpt').textContent = `${formatNumber(baselineProject.totalMpt)} mPt`;
+      document.getElementById('comp-a-co2').textContent = `${formatNumber(baselineProject.totalCo2, 2)} kg CO₂e`;
+
+      const bName = document.getElementById('project-name').value.trim() || 'Alternativa Atual (Versão B)';
+      document.getElementById('comp-b-name').textContent = bName;
+      document.getElementById('comp-b-mpt').textContent = `${formatNumber(currentTotals.totalMpt)} mPt`;
+      document.getElementById('comp-b-co2').textContent = `${formatNumber(currentTotals.totalCo2, 2)} kg CO₂e`;
+
+      const diffMpt = currentTotals.totalMpt - baselineProject.totalMpt;
+      const diffCo2 = currentTotals.totalCo2 - baselineProject.totalCo2;
+      const pctChange = baselineProject.totalMpt !== 0 ? (diffMpt / Math.abs(baselineProject.totalMpt)) * 100 : 0;
+
+      const deltaCard = document.getElementById('comp-delta-card');
+      const deltaPctEl = document.getElementById('comp-delta-pct');
+      const deltaAbsEl = document.getElementById('comp-delta-abs');
+      const sigBox = document.getElementById('comp-significance-box');
+
+      const signStr = diffMpt > 0 ? '+' : '';
+      deltaPctEl.textContent = `${signStr}${pctChange.toFixed(1)}%`;
+      deltaAbsEl.textContent = `${signStr}${formatNumber(diffMpt)} mPt | ${signStr}${formatNumber(diffCo2, 2)} kg CO₂e`;
+
+      if (diffMpt < 0) {
+        deltaCard.className = 'p-4 rounded-xl bg-emerald-50 border border-emerald-200';
+        deltaPctEl.className = 'text-2xl font-extrabold text-emerald-700 mt-2';
+        deltaAbsEl.className = 'text-xs font-semibold text-emerald-800 mt-0.5';
+      } else if (diffMpt > 0) {
+        deltaCard.className = 'p-4 rounded-xl bg-red-50 border border-red-200';
+        deltaPctEl.className = 'text-2xl font-extrabold text-ifred-600 mt-2';
+        deltaAbsEl.className = 'text-xs font-semibold text-red-800 mt-0.5';
+      } else {
+        deltaCard.className = 'p-4 rounded-xl bg-slate-100 border border-slate-200';
+        deltaPctEl.className = 'text-2xl font-extrabold text-slate-700 mt-2';
+        deltaAbsEl.className = 'text-xs font-semibold text-slate-600 mt-0.5';
+      }
+
+      // Significance evaluation
+      const absPct = Math.abs(pctChange);
+      if (absPct === 0) {
+        sigBox.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-700';
+        sigBox.innerHTML = '<strong>Status da Comparação:</strong> Os projetos A e B estão idênticos no momento. Edite quantidades, materiais ou cenários de fim de vida na Aba 2 para observar o impacto das alterações.';
+      } else if (absPct < 10) {
+        sigBox.className = 'p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950';
+        sigBox.innerHTML = `<strong>⚠️ Atenção (Variação de ${absPct.toFixed(1)}% — Abaixo de 10%):</strong> Pela metodologia <em>Eco-indicator 99</em>, diferenças inferiores a 10% estão dentro da margem de ruído estatístico dos dados. Busque alterações mais expressivas nos itens do Top 5 (Pareto).`;
+      } else if (absPct < 50) {
+        sigBox.className = 'p-4 rounded-xl bg-blue-50 border border-blue-200 text-blue-950';
+        sigBox.innerHTML = `<strong>ℹ️ Significância Moderada (Variação de ${absPct.toFixed(1)}%):</strong> Esta diferença já é relevante se você comparou <strong>materiais semelhantes ou redução de massa/energia</strong> dentro da mesma cadeia produtiva. Caso tenha trocado por materiais de cadeias completamente diferentes (ex.: plástico por aço ou madeira), o manual recomenda buscar uma diferença acima de 50% a 100%.`;
+      } else {
+        sigBox.className = 'p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950';
+        sigBox.innerHTML = `<strong>✅ Alta Significância Ambiental (Variação de ${absPct.toFixed(1)}%):</strong> A diferença supera a margem de incerteza do método <em>Eco-indicator 99</em>! ${diffMpt < 0 ? 'A alternativa B representa um ganho ambiental robusto e tecnicamente defensável no seu relatório de projeto.' : 'A alternativa B aumentou significativamente o dano ambiental em relação à linha de base.'}`;
+      }
+    }
+
+    /**
+     * MODAL & REPORT HELPERS
+     */
+    function openHelpModal(topicKey) {
+      const topic = HELP_TOPICS[topicKey];
+      if (!topic) return;
+      document.getElementById('modal-icon').textContent = topic.icon;
+      document.getElementById('modal-title').textContent = topic.title;
+      document.getElementById('modal-body').innerHTML = topic.html;
+      const modal = document.getElementById('edu-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function showItemNoteModal(itemId) {
+      const item = findItemById(itemId);
+      if (!item) return;
+      document.getElementById('modal-icon').textContent = '📌';
+      document.getElementById('modal-title').textContent = item.name;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="p-3 rounded-xl bg-slate-100 text-xs space-y-1">
+          <div><strong>Etapa:</strong> ${item.stageLabel} (${item.subName})</div>
+          <div><strong>Fator Eco-indicator 99:</strong> ${formatNumber(item.mpt)} mPt / ${item.unit}</div>
+          <div><strong>Pegada de Carbono:</strong> ${formatNumber(item.co2, 3)} kg CO₂e / ${item.unit}</div>
+        </div>
+        <p>${item.note}</p>
+      `;
+      const modal = document.getElementById('edu-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEduModal() {
+      const modal = document.getElementById('edu-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function printAcademicReport() {
+      if (inventory.length === 0) {
+        showToast('⚠️', 'Adicione itens ao inventário antes de gerar o relatório.');
+        return;
+      }
+      window.print();
+    }
+
+    let toastTimer = null;
+    function showToast(icon, message) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-msg').textContent = message;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    function formatNumber(num, decimals = 1) {
+      if (typeof num !== 'number' || isNaN(num)) return '0';
+      if (Math.abs(num) > 0 && Math.abs(num) < 0.01) {
+        return num.toLocaleString('pt-BR', { maximumFractionDigits: 5 });
+      }
+      return num.toLocaleString('pt-BR', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+  </script>
+</body>
+</html>
